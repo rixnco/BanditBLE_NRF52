@@ -17,9 +17,10 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | Item | Side | Position |
 |---|---|---|
 | J1 harness header, 6 × 2.54 mm | top | left edge, x = 1.9, pins 1→6 top to bottom |
-| 12 V input protection (F1, D1, D2) | top | top-left, along the upper edge |
-| MAX9924 (U3) + its 0805 parts | top | right next to J1 |
-| R-78E 5 V regulator (U2) + C3/C4 + D3 | top | bottom-left (tall part, kept outside the MPU area) |
+| 12 V input protection (F1, D1, D2) | top | F1 next to J1 pin 1, D1 and D2 just below U2 |
+| MAX9924 (U3) + its 0805 parts | top | lower left, below the 12 V parts, facing J1 VR+ / VR− |
+| R-78E 5 V regulator (U2) + C1–C4 | top | top-left, close to J1 pin 1 (tall part, kept outside the MPU area) |
+| D3 (5 V to the XIAO) | top | lower edge, x ≈ 20 |
 | J6 LED female header, 2 pins | top | x = 24, top-down, centred (pins at y = 13.73 / 16.27) |
 | MPU6050 area 16 × 21 mm (H1) | top | x 26…42, y 4.5…25.5. Holes Ø 2.0 mm in its right corners: (39.46, 7.04) and (39.46, 22.96) |
 | LED driver (Q1, R50–R52), I²C pull-ups (R40/R41, DNP) | top | inside the MPU area, upper half (low SMD parts) |
@@ -29,7 +30,7 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | C5/C6 3V3 decoupling | top | below the XIAO, right under its 3V3 and GND pins |
 | `XIAO_ANTENNA` keepout | both | x 45.3…51.5, y 9…21: no pour, tracks or vias under the XIAO antenna |
 | Gear divider (R30, R31, D30, C30) | top | MPU area, column between the two spacers (x ≈ 37…41) |
-| TP1–TP4 test pads (Ø 1.5 mm) | **bottom** | row at y = 9.5, x = 7…16, 3 mm apart |
+| TP1–TP4 test pads (Ø 1.5 mm) | **bottom** | row at y = 25.4, x = 6…15, 3 mm apart |
 | Main board holes H2–H5, Ø 2.0 mm | — | corners, 2 mm from the edges |
 
 Bottom side rule: no component closer than 3 mm to the top and bottom edges (all bottom courtyards within y 3…27).
@@ -54,7 +55,7 @@ VR+ and VR− are measured on J1 pins 3 and 4.
 
 ## Blocks
 
-- **Power**: J1-2 12 V (net 12V_IN) → F1 1206L050/24WR polyfuse (12V_F) → D1 SS34 (reverse polarity) → D2 SMBJ18CA TVS → U2 RECOM R-78E5.0-0.5 → +5 V (MAX9924, LED) → D3 SS14 → XIAO 5V pin.
+- **Power**: J1-1 12 V (net 12V_IN) → F1 1206L050/24WR polyfuse (12V_F) → D1 SS34 (reverse polarity) → D2 SMBJ18CA TVS → U2 RECOM R-78E5.0-0.5 → +5 V (MAX9924, LED) → D3 SS14 → XIAO 5V pin.
   D3 stops USB VBUS from back-feeding the regulator. On USB alone, the MAX9924 and the LED are unpowered. The R-78E accepts 7–28 V input.
 - **Crank (VR)**: J1-3/4 → 10k/10k + 1 nF → MAX9924 Mode A2 (datasheet fig. 3: ZERO_EN = INT_THRS = BIAS = GND, internal 2.5 V reference). VCC bypass: C14 10 nF (closest), C13 100 nF, C15 1 µF. All resistors 0805.
   COUT is open-drain, pulled up to **3V3** (R14), so the nRF52 never sees 5 V. Input impedance is high (10k + 100k internal), so tapping the CKP in parallel with the ECU is fine.
