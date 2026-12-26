@@ -9,7 +9,7 @@
 		(date "2026-11-27")
 		(rev "A")
 		(company "BanditBLE_nrf52")
-		(comment 1 "XIAO nRF52840 + MAX9924 VRS + TLP291 VSS + gear ADC + MPU6050")
+		(comment 1 "XIAO nRF52840 + MAX9924 VRS + VSS clamp input + gear ADC + MPU6050")
 	)
 	(lib_symbols
 		(symbol "BanditBLE:MAX9924"
@@ -3951,7 +3951,7 @@
 		)
 		(uuid "120e07f0-68aa-44a2-99b3-03385f534886")
 	)
-	(text "Pin map (Arduino numbering):\nD0 (P0.02)  CRANK   MAX9924 COUT      config.h: CRANKSHAFT_INT_PIN 2 -> 0\nD1 (P0.03)  MPU_INT MPU6050 INT       new define needed\nD2/A2 (P0.28) GEAR  gear divider      GEAR_PIN PIN_A2 (unchanged)\nD3 (P0.29)  WHEEL   speed input       config.h: WHEEL_INT_PIN 5 -> 3\nD4/D5       SDA/SCL MPU6050           IMU_I2C_SDA 4 / IMU_I2C_SCL 5 (unchanged)\nD6 (P1.11)  LED_CTRL connection LED  LED_PIN -> 6, LED_ON HIGH\nD3 Schottky prevents back-feeding USB VBUS. On USB only, MAX9924 and LED are unpowered."
+	(text "Pin map (Arduino numbering):\nD0 (P0.02)  CRANK   MAX9924 COUT      config.h: CRANKSHAFT_INT_PIN 2 -> 0\nD7 (P1.12)  MPU_INT MPU6050 INT       config.h: IMU_INT_PIN 7\nD2/A2 (P0.28) GEAR  gear divider      GEAR_PIN PIN_A2 (unchanged)\nD8 (P1.13)  WHEEL   speed input       config.h: WHEEL_INT_PIN 5 -> 8\nD4/D5       SDA/SCL MPU6050           IMU_I2C_SDA 4 / IMU_I2C_SCL 5 (unchanged)\nD6 (P1.11)  LED_CTRL connection LED  LED_PIN -> 6, LED_ON HIGH\nD3 Schottky prevents back-feeding USB VBUS. On USB only, MAX9924 and LED are unpowered."
 		(exclude_from_sim no)
 		(at 231.14 101.6 0)
 		(effects
@@ -4072,7 +4072,7 @@
 		)
 		(uuid "915ff145-7518-468b-a756-fffdc371e6cb")
 	)
-	(text "~90 uA from the sensor line at 12 V: does not load the bike's speed signal. Clamp limits D3 to 3V3, tau = 0.1 ms.\nR21 DNP: fit (10k to 3V3) only if the speed sensor is open-collector with no pull-up on the bike side. Signal not inverted."
+	(text "~90 uA from the sensor line at 12 V: does not load the bike's speed signal. Clamp limits D8 to 3V3, tau = 0.1 ms.\nR21 DNP: fit (10k to 3V3) only if the speed sensor is open-collector with no pull-up on the bike side. Signal not inverted."
 		(exclude_from_sim no)
 		(at 231.14 187.96 0)
 		(effects
@@ -4094,7 +4094,7 @@
 		)
 		(uuid "d9c5d8e5-5f8c-413c-bbbd-e7e5afde76ca")
 	)
-	(text "SPEED (optional)  -> R20 100k + BAT54S clamp + 1 nF -> D3 (high impedance, no opto)"
+	(text "SPEED (optional)  -> R20 100k + BAT54S clamp + 1 nF -> D8 (high impedance, no opto)"
 		(exclude_from_sim no)
 		(at 231.14 127 0)
 		(effects
@@ -4117,7 +4117,7 @@
 		(uuid "e5bc8025-a010-41ce-8a27-e47caff7b1cf")
 	)
 	(no_connect
-		(at 302.26 73.66)
+		(at 276.86 60.96)
 		(uuid "0e70d679-b2ab-4f9a-a590-859f4b07f619")
 	)
 	(no_connect
@@ -4129,7 +4129,7 @@
 		(uuid "92f0daa8-f49a-4719-92ff-893eb8cd4349")
 	)
 	(no_connect
-		(at 302.26 71.12)
+		(at 276.86 66.04)
 		(uuid "b4d16785-fb4a-4dde-add3-3b92a3486bcf")
 	)
 	(no_connect
@@ -4402,7 +4402,7 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 66.04) (xy 274.32 66.04)
+			(xy 302.26 71.12) (xy 304.8 71.12)
 		)
 		(stroke
 			(width 0)
@@ -4852,7 +4852,7 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 60.96) (xy 274.32 60.96)
+			(xy 302.26 73.66) (xy 304.8 73.66)
 		)
 		(stroke
 			(width 0)
@@ -5301,12 +5301,12 @@
 		(uuid "0e2663f0-51b6-41af-846e-198e426ecced")
 	)
 	(label "WHEEL"
-		(at 274.32 66.04 180)
+		(at 304.8 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "130df319-5a52-4654-9751-e23a60e57ae8")
 	)
@@ -5721,12 +5721,12 @@
 		(uuid "c3771a19-901f-4fcf-9096-097580b1c5a1")
 	)
 	(label "MPU_INT"
-		(at 274.32 60.96 180)
+		(at 304.8 73.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "c3a6d7d2-e92e-4c43-a1b1-ad8712f567a0")
 	)
