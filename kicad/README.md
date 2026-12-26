@@ -55,7 +55,7 @@ VR+ and VR− are measured on J1 pins 3 and 4.
 
 ## Blocks
 
-- **Power**: J1-1 12 V (net 12V_IN) → F1 1206L050/24WR polyfuse (12V_F) → D1 SS34 (reverse polarity) → D2 SMBJ18CA TVS → U2 RECOM R-78E5.0-0.5 → +5 V (MAX9924, LED) → D3 SS14 → XIAO 5V pin.
+- **Power**: J1-1 12 V (net 12V_IN) → F1 1206L050/24WR polyfuse (12V_F) → D1 SS34 (reverse polarity) → D2 SMBJ16CA TVS → U2 RECOM R-78E5.0-0.5 → +5 V (MAX9924, LED) → D3 SS14 → XIAO 5V pin.
   D3 stops USB VBUS from back-feeding the regulator. On USB alone, the MAX9924 and the LED are unpowered. The R-78E accepts 7–28 V input.
 - **Crank (VR)**: J1-3/4 → 10k/10k + 1 nF → MAX9924 Mode A2 (datasheet fig. 3: ZERO_EN = INT_THRS = BIAS = GND, internal 2.5 V reference). VCC bypass: C14 10 nF (closest), C13 100 nF, C15 1 µF. All resistors 0805.
   COUT is open-drain, pulled up to **3V3** (R14), so the nRF52 never sees 5 V. Input impedance is high (10k + 100k internal), so tapping the CKP in parallel with the ECU is fine.

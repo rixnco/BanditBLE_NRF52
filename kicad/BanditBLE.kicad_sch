@@ -5761,7 +5761,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ18CA"
+		(property "Value" "SMBJ16CA"
 			(at 101.6 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
