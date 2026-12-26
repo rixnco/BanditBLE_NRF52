@@ -4,15 +4,20 @@
 // ==================== User/Board configuration ====================
 
 
-#define LED_PIN     LED_RED
+// Onboard XIAO LEDs (LED_RED, LED_GREEN)
 #define LED_ON      LED_STATE_ON
 #define LED_OFF     !LED_STATE_ON
+
+// External "connection state" LED (connector J6), driven by a 2N7002: active high
+#define CONN_LED_PIN  6             // D6 (P1.11)
+#define CONN_LED_ON   HIGH
+#define CONN_LED_OFF  LOW
 
 
 
 
 // Crankshaft sensor feature.
-#define CRANKSHAFT_INT_PIN    2   // Crankshaft VRS sensor
+#define CRANKSHAFT_INT_PIN    0   // D0 (P0.02): MAX9924 COUT, open-drain, 10k pull-up to 3V3
 #define CRANKSHAFT_TEETH      22   // number of VRS pulses per crankshaft revolution
 
 
@@ -22,7 +27,7 @@
 #define ENABLE_SPEED_SENSOR
 
 #ifdef ENABLE_SPEED_SENSOR
-#define WHEEL_INT_PIN          5   // VSS capteur boîte de vitesses (P0.05)
+#define WHEEL_INT_PIN          8   // D8 (P1.13) : VSS capteur boîte de vitesses, via 100k + BAT54S
 
 // VSS boîte de vitesses GSF650 : ~4 impulsions / tour arbre secondaire.
 // Rapport final GSF650 : 43/17 = 2.529 → ~10.1 impulsions / tour roue.
@@ -38,6 +43,8 @@
 #define ENABLE_ACCELEROMETER
 
 #ifdef ENABLE_ACCELEROMETER
+#define IMU_INT_PIN            7   // D7 (P1.12): MPU6050 INT (wired on the board, not used by the firmware yet)
+
 // Select IMU type: LSM6DS3 or MPU6050 (DMP mode)
 // Uncomment one:
 // #define IMU_USE_LSM6DS3

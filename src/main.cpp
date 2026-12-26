@@ -143,9 +143,36 @@ void wheel_buffer_init() {
 #endif
 
 
+// Configure an Arduino pin as a digital input and attach it to a GPIOTE channel
+// in EVENT mode (falling edge). Works for pins on both GPIO ports (P0.xx, P1.xx).
+static void configurePulseInput(uint8_t arduinoPin, uint32_t pull, uint8_t channel)
+{
+  const uint32_t nrfPin = g_ADigitalPinMap[arduinoPin];
+  const uint32_t port = nrfPin >> 5;
+  const uint32_t pin  = nrfPin & 0x1F;
+
+  NRF_GPIO_Type* gpio = port ? NRF_P1 : NRF_P0;
+  gpio->PIN_CNF[pin] =
+      ((uint32_t)GPIO_PIN_CNF_DIR_Input << GPIO_PIN_CNF_DIR_Pos) |
+      ((uint32_t)GPIO_PIN_CNF_INPUT_Connect << GPIO_PIN_CNF_INPUT_Pos) |
+      (pull << GPIO_PIN_CNF_PULL_Pos) |
+      ((uint32_t)GPIO_PIN_CNF_DRIVE_S0S1 << GPIO_PIN_CNF_DRIVE_Pos) |
+      ((uint32_t)GPIO_PIN_CNF_SENSE_Disabled << GPIO_PIN_CNF_SENSE_Pos);
+
+  NRF_GPIOTE->CONFIG[channel] =
+      ((uint32_t)GPIOTE_CONFIG_MODE_Event << GPIOTE_CONFIG_MODE_Pos) |
+      (pin << GPIOTE_CONFIG_PSEL_Pos) |
+      (port << GPIOTE_CONFIG_PORT_Pos) |
+      ((uint32_t)GPIOTE_CONFIG_POLARITY_HiToLo << GPIOTE_CONFIG_POLARITY_Pos);
+  NRF_GPIOTE->EVENTS_IN[channel] = 0;
+}
+
+
 //The setup function is called once at startup of the sketch
 void setup()
 {
+  pinMode(CONN_LED_PIN, OUTPUT);
+  digitalWrite(CONN_LED_PIN, CONN_LED_OFF);
 
   Serial.begin(115200);
   uint32_t idx=50;
@@ -295,15 +322,8 @@ void setup()
 
 #endif
 
-  // Configure INPUT pin
-  uint16_t upin = g_ADigitalPinMap[CRANKSHAFT_INT_PIN];
-  NRF_GPIO->PIN_CNF[upin] =
-      ((uint32_t)GPIO_PIN_CNF_DIR_Input << GPIO_PIN_CNF_DIR_Pos) | ((uint32_t)GPIO_PIN_CNF_INPUT_Connect << GPIO_PIN_CNF_INPUT_Pos) | ((uint32_t)GPIO_PIN_CNF_PULL_Pullup << GPIO_PIN_CNF_PULL_Pos) | ((uint32_t)GPIO_PIN_CNF_DRIVE_S0S1 << GPIO_PIN_CNF_DRIVE_Pos) | ((uint32_t)GPIO_PIN_CNF_SENSE_Disabled << GPIO_PIN_CNF_SENSE_Pos);
-
-  // Configure GPIOTE	3 in EVENT mode to sense INPUT pin
-  NRF_GPIOTE->CONFIG[3] = (GPIOTE_CONFIG_MODE_Event << GPIOTE_CONFIG_MODE_Pos);
-  NRF_GPIOTE->CONFIG[3] |= ((upin << GPIOTE_CONFIG_PSEL_Pos) & GPIOTE_CONFIG_PSEL_Msk) |
-                           ((GPIOTE_CONFIG_POLARITY_HiToLo << GPIOTE_CONFIG_POLARITY_Pos) & GPIOTE_CONFIG_POLARITY_Msk);
+  // Crankshaft: MAX9924 COUT is open-drain, keep the internal pull-up on top of R14
+  configurePulseInput(CRANKSHAFT_INT_PIN, GPIO_PIN_CNF_PULL_Pullup, 3);
 
   // Configure Timer1 as counter mode
   NVIC_DisableIRQ(TIMER2_IRQn);
@@ -323,19 +343,9 @@ void setup()
   // ==================== WHEEL ABS SENSOR CONFIGURATION ====================
 #ifdef ENABLE_SPEED_SENSOR
 
-  // Configure WHEEL_INT_PIN (P0.05) as INPUT
-  uint16_t wheel_pin = g_ADigitalPinMap[WHEEL_INT_PIN];
-  NRF_GPIO->PIN_CNF[wheel_pin] =
-      ((uint32_t)GPIO_PIN_CNF_DIR_Input << GPIO_PIN_CNF_DIR_Pos) |
-      ((uint32_t)GPIO_PIN_CNF_INPUT_Connect << GPIO_PIN_CNF_INPUT_Pos) |
-      ((uint32_t)GPIO_PIN_CNF_PULL_Pullup << GPIO_PIN_CNF_PULL_Pos) |
-      ((uint32_t)GPIO_PIN_CNF_DRIVE_S0S1 << GPIO_PIN_CNF_DRIVE_Pos) |
-      ((uint32_t)GPIO_PIN_CNF_SENSE_Disabled << GPIO_PIN_CNF_SENSE_Pos);
-
-  // Configure GPIOTE[4] in EVENT mode for wheel ABS sensor
-  NRF_GPIOTE->CONFIG[4] = (GPIOTE_CONFIG_MODE_Event << GPIOTE_CONFIG_MODE_Pos);
-  NRF_GPIOTE->CONFIG[4] |= ((wheel_pin << GPIOTE_CONFIG_PSEL_Pos) & GPIOTE_CONFIG_PSEL_Msk) |
-                           ((GPIOTE_CONFIG_POLARITY_HiToLo << GPIOTE_CONFIG_POLARITY_Pos) & GPIOTE_CONFIG_POLARITY_Msk);
+  // No internal pull resistor here: the signal comes through R20 (100k), so the
+  // ~13k internal pull-up would hold the input high and hide every pulse.
+  configurePulseInput(WHEEL_INT_PIN, GPIO_PIN_CNF_PULL_Disabled, 4);
 
   // Enable GPIOTE interrupt for wheel sensor
   NRF_GPIOTE->INTENSET = (GPIOTE_INTENSET_IN4_Enabled << GPIOTE_INTENSET_IN4_Pos);
@@ -776,6 +786,8 @@ static bool readAcceleration()
 // callback invoked when central connects
 static void connect_callback(uint16_t conn_handle)
 {
+  digitalWrite(CONN_LED_PIN, CONN_LED_ON);
+
   // Get the reference to current connection
   BLEConnection* connection = Bluefruit.Connection(conn_handle);
 
@@ -796,6 +808,8 @@ static void disconnect_callback(uint16_t conn_handle, uint8_t reason)
 {
   (void) conn_handle;
   (void) reason;
+
+  digitalWrite(CONN_LED_PIN, CONN_LED_OFF);
 
   Serial.println();
   Serial.print("Disconnected, reason = 0x"); Serial.println(reason, HEX);
