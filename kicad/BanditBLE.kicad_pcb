@@ -9678,69 +9678,75 @@
 		(uuid "8e2b0f27-f5b7-4621-ae35-bc5655160ea2")
 	)
 	(gr_text "GND"
-		(at 104.6 110.85 0)
-		(layer "F.SilkS")
+		(at 103.3 111.19 0)
+		(layer "B.SilkS")
 		(uuid "04c06706-8649-4bcd-a048-821cbbdd14d9")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
+			(justify right mirror)
 		)
 	)
 	(gr_text "VR+"
-		(at 104.65 113.4 0)
-		(layer "F.SilkS")
+		(at 103.3 113.73 0)
+		(layer "B.SilkS")
 		(uuid "c0862954-32d6-44ef-b636-7744d4184bf9")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
+			(justify right mirror)
 		)
 	)
 	(gr_text "VR-"
-		(at 104.65 116.27 0)
-		(layer "F.SilkS")
+		(at 103.3 116.27 0)
+		(layer "B.SilkS")
 		(uuid "8e87fc1d-b2ef-4ba3-a416-0ab3dd73aa5b")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
+			(justify right mirror)
 		)
 	)
 	(gr_text "+12V"
-		(at 104.85 108.65 0)
-		(layer "F.SilkS")
+		(at 103.3 108.65 0)
+		(layer "B.SilkS")
 		(uuid "729eb582-2232-4b9d-8d51-744bf6dabe6a")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
+			(justify right mirror)
 		)
 	)
 	(gr_text "GEAR"
-		(at 104.95 118.93 0)
-		(layer "F.SilkS")
+		(at 103.3 118.81 0)
+		(layer "B.SilkS")
 		(uuid "4e8c9212-d943-4a4c-8c9e-800163c7e9fe")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
+			(justify right mirror)
 		)
 	)
 	(gr_text "SPEED"
-		(at 103.93 122 90)
-		(layer "F.SilkS")
+		(at 103.3 121.35 0)
+		(layer "B.SilkS")
 		(uuid "cb43fcd9-c1eb-4e42-a74e-4cca28c3843c")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
+			(justify right mirror)
 		)
 	)
 	(gr_text "BanditBLE GSF650 rev A"
