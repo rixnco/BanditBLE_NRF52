@@ -17,7 +17,7 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | Item | Side | Position |
 |---|---|---|
 | J1 harness header, 6 × 2.54 mm | top | left edge, x = 1.9, pins 1→6 top to bottom |
-| 12 V input protection (F1, D1, D2) | top | F1 next to J1 pin 1, D1 and D2 just below U2 |
+| 12 V input protection (F1, D1, D2) | top | F1 next to J1 pin 1, D1 just below F1, D2 below U2 |
 | MAX9924 (U3) + its 0805 parts | top | lower left, below the 12 V parts, facing J1 VR+ / VR− |
 | R-78E 5 V regulator (U2) + C1–C4 | top | top-left, close to J1 pin 1 (tall part, kept outside the MPU area) |
 | D3 (5 V to the XIAO) | top | lower edge, x ≈ 20 |
@@ -50,7 +50,7 @@ The MPU board sits 5 mm above the main board on spacers and has no parts underne
 
 ## Test pads (bottom side)
 
-`TP1 IN+  TP2 IN−  TP3 COUT  TP4 GND`, left to right as seen from the top. The silkscreen shows the signal names.
+`TP1 IN+  TP2 IN−  TP3 OUT (MAX9924 COUT)  TP4 GND`, left to right as seen from the top. The silkscreen shows the signal names.
 VR+ and VR− are measured on J1 pins 3 and 4.
 
 ## Blocks
