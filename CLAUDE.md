@@ -1,0 +1,28 @@
+PCB Creation project
+
+
+
+dimension: 30x70mm
+on the left side: 6 pins header connector (2.54mm)
+- GND
+- 5V (after contact)
+- VR+
+- VR-
+- GEAR
+- SPEED (optional)
+
+
+The GEAR  signal should be connected to an analog input of the XIAO thru a divider bridge. (signal is 0-5V)
+The board should have a 2pin female header for a "connection's state" led driven by a XIAO GPIO. location: 24mm from the left side, centered. orientation top-down.
+
+a reserved area of 26x16mm (for an optional MPU6050 board). orientation top-down
+  - 2 holes (diam 2mm) 15.24mm appart and 2.54mm from the side to fix it with tampers and screws
+- expose a 5 pins header to connect a I2C from the XIAO to the MPU board. VCC,GND,SDA,SCL,INT
+
+
+a reserved area for the xia board on the right side. orientation left-right. USB connector on the right. Does not extend outside the main board.
+- The XIA could be either soldered or pluged-in using headers
+
+The MAX9924 should be placed as close to the input header connector. header connector should be available to test the VR+, VR-, IN+, IN- and COUT
+use SMD0805 resistor for the MAX9924 schema
+
