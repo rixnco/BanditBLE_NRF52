@@ -7,9 +7,9 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | File | Contents |
 |---|---|
 | `BanditBLE.kicad_sch` | Full schematic (A3, one sheet) |
-| `BanditBLE.kicad_pcb` | **30 × 70 mm**, 2 layers. Footprints placed and netted, GND pour on both layers, **not routed** |
+| `BanditBLE.kicad_pcb` | **30 × 70 mm**, 2 layers. Fully routed, GND pour on both layers, DRC clean |
 | `BanditBLE.kicad_sym`, `BanditBLE.pretty/` | Project symbols (XIAO nRF52840, MAX9924), XIAO hybrid footprint, MPU6050 area footprint (21 × 16 mm), 2.0 mm mounting hole |
-| `BanditBLE_schematic.pdf`, `BanditBLE_pcb_preview.png` | Quick-look exports (PCB: top, then bottom mirrored) |
+| `BanditBLE_schematic.pdf`, `BanditBLE_pcb_preview.png` | Quick-look exports of the **first, unrouted version** (outdated: re-export from KiCad) |
 | `generator/` | Python scripts that produced the files (`design.py` holds every part and net) |
 
 ## Board layout (x from the left edge, y from the top edge)
@@ -26,9 +26,10 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | Speed input (R20, D20, C20, R21 DNP) | top | inside the MPU area, lower half |
 | J5 MPU6050 I²C header, 5 pins | top | x = 43.9, right of the MPU area |
 | XIAO nRF52840 (U1) | top | right end, left-right, USB-C on the right edge, inside the outline |
-| C5/C6 3V3 decoupling | top | strip above the XIAO |
+| C5/C6 3V3 decoupling | top | below the XIAO, right under its 3V3 and GND pins |
+| `XIAO_ANTENNA` keepout | both | x 45.3…51.5, y 9…21: no pour, tracks or vias under the XIAO antenna |
 | Gear divider (R30, R31, D30, C30) | top | MPU area, column between the two spacers (x ≈ 37…41) |
-| TP1–TP6 test pads (Ø 1.5 mm) | **bottom** | row at y = 4.5, x = 6…21, 3 mm apart |
+| TP1–TP4 test pads (Ø 1.5 mm) | **bottom** | row at y = 9.5, x = 7…16, 3 mm apart |
 | Main board holes H2–H5, Ø 2.0 mm | — | corners, 2 mm from the edges |
 
 Bottom side rule: no component closer than 3 mm to the top and bottom edges (all bottom courtyards within y 3…27).
@@ -48,15 +49,16 @@ The MPU board sits 5 mm above the main board on spacers and has no parts underne
 
 ## Test pads (bottom side)
 
-`TP1 VR+  TP2 VR−  TP3 IN+  TP4 IN−  TP5 COUT  TP6 GND`, left to right as seen from the top.
+`TP1 IN+  TP2 IN−  TP3 COUT  TP4 GND`, left to right as seen from the top. The silkscreen shows the signal names.
+VR+ and VR− are measured on J1 pins 3 and 4.
 
 ## Blocks
 
 - **Power**: J1-2 12 V (net 12V_IN) → F1 1206L050/24WR polyfuse (12V_F) → D1 SS34 (reverse polarity) → D2 SMBJ18CA TVS → U2 RECOM R-78E5.0-0.5 → +5 V (MAX9924, LED) → D3 SS14 → XIAO 5V pin.
   D3 stops USB VBUS from back-feeding the regulator. On USB alone, the MAX9924 and the LED are unpowered. The R-78E accepts 7–28 V input.
-- **Crank (VR)**: J1-3/4 → 10k/10k + 1 nF → MAX9924 Mode A1 (datasheet fig. 2: ZERO_EN = INT_THRS = VCC, BIAS = 1k/1k with 10 µF ∥ 100 nF). All resistors 0805.
+- **Crank (VR)**: J1-3/4 → 10k/10k + 1 nF → MAX9924 Mode A2 (datasheet fig. 3: ZERO_EN = INT_THRS = BIAS = GND, internal 2.5 V reference). VCC bypass: C14 10 nF (closest), C13 100 nF, C15 1 µF. All resistors 0805.
   COUT is open-drain, pulled up to **3V3** (R14), so the nRF52 never sees 5 V. Input impedance is high (10k + 100k internal), so tapping the CKP in parallel with the ECU is fine.
-- **Speed (optional)**: J1-6 → R20 100k → D3, with a BAT54S clamp (D20) to 3V3/GND and C20 1 nF to GND.
+- **Speed (optional)**: J1-6 → R20 100k → D8, with a BAT54S clamp (D20) to 3V3/GND and C20 1 nF to GND.
   High-impedance input: it draws only ~90 µA from the bike's speed line at 12 V, so it does not disturb the speedometer. 5 V or 12 V pulses are clamped to the 3V3 rail. τ = 0.1 ms, much shorter than the ~2 ms between pulses at 50 km/h. The signal is **not inverted**.
   R21 10k (pull-up from SPEED_IN to 3V3) is **DNP**: fit it only if the speed sensor is open-collector with no pull-up on the bike side.
   (The TLP291 opto was removed: with a common ground it gave no isolation and loaded the sensor line with 8–23 mA.)
@@ -66,16 +68,16 @@ The MPU board sits 5 mm above the main board on spacers and has no parts underne
 - **Connection-state LED**: J6 female header, pin 1 anode (top), pin 2 cathode. Driven by D6 through a 2N7002 on the low side (R51 100 Ω gate, R52 100k pull-down), powered from +5 V through R50 220 Ω (~13 mA for a red 3 mm LED).
 - **IMU**: J5 `3V3 GND SDA SCL INT`. R40/R41 4.7k I²C pull-ups are DNP because GY-521 boards already have them.
 
-## Pin map – firmware changes required
+## Pin map (matches `src/config.h`)
 
 | XIAO pin | nRF pin | Net | `src/config.h` |
 |---|---|---|---|
-| D0 | P0.02 | CRANK | `CRANKSHAFT_INT_PIN 2` → **`0`** |
-| D1 | P0.03 | MPU_INT | new define (e.g. `IMU_INT_PIN 1`) |
+| D0 | P0.02 | CRANK | `CRANKSHAFT_INT_PIN 0` |
 | D2/A2 | P0.28 | GEAR | `GEAR_PIN PIN_A2` (unchanged) |
-| D3 | P0.29 | WHEEL / SPEED | `WHEEL_INT_PIN 5` → **`3`** |
 | D4 / D5 | P0.04 / P0.05 | SDA / SCL | `IMU_I2C_SDA 4`, `IMU_I2C_SCL 5` (unchanged) |
-| D6 | P1.11 | LED_CTRL | `LED_PIN` → **`6`**, `LED_ON HIGH`, `LED_OFF LOW` (the MOSFET is active-high) |
+| D6 | P1.11 | LED_CTRL | `CONN_LED_PIN 6`, `CONN_LED_ON HIGH` (the MOSFET is active-high) |
+| D7 | P1.12 | MPU_INT | `IMU_INT_PIN 7` (declared, not used yet) |
+| D8 | P1.13 | WHEEL / SPEED | `WHEEL_INT_PIN 8`, **no internal pull-up** (it would defeat R20) |
 
 ## XIAO mounting
 
@@ -97,18 +99,17 @@ Net class patterns use wildcards: KiCad names local labels with a `/` prefix (`/
 | Supply5V | `+5V`, `*5V_XIAO` | 0.3 mm | 0.2 mm |
 | Default | everything else, incl. GND | 0.25 mm | 0.2 mm |
 
-GND is mostly carried by the two pours (clearance 0.2 mm, thermal spokes 0.35 mm, isolated islands removed). 33 GND stitching vias (0.6/0.3 mm) are pre-placed: one next to each SMD GND pad, plus some spread over the board. None are under the XIAO, the spacers or the mounting holes.
+GND is mostly carried by the two pours (clearance 0.2 mm, thermal spokes 0.35 mm, isolated islands removed). GND stitching vias (0.6/0.3 mm) sit next to the SMD GND pads, plus some spread over the board. None are under the XIAO, the spacers or the mounting holes.
 
 Passive references (R, C, D, Q, F) are on the fab layer to keep the silkscreen clean. Connector and IC references stay on the silkscreen.
 
 ## Still to do in KiCad
 
-1. Route (net classes are already set), then press **B** to fill the zones. The stitching vias only connect once the zones are filled.
-2. Run ERC and DRC.
-3. Check the XIAO footprint and the MPU hole positions against your modules.
-4. Tidy the silkscreen reference texts. On this dense board some sit on pads.
+1. After any change: press **B** to fill the zones, then run ERC and DRC.
+2. Check the XIAO footprint, the R-78E and the MPU hole positions against your modules (print 1:1).
+3. Generate the fabrication files (Gerber, drill).
 
 ## Regenerating
 
 `cd generator && python3 gen_sch.py ../BanditBLE.kicad_sch && python3 gen_pcb.py ..`
-(needs KiCad 7's `pcbnew` Python module and `/usr/share/kicad` libraries). Regenerating overwrites manual edits, including routing.
+(needs KiCad 7's `pcbnew` Python module and `/usr/share/kicad` libraries). **Do not run these scripts any more**: they still describe the first version (pinout, Mode A1, six test pads) and would overwrite the schematic, the placement and the routing.

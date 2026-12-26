@@ -23,6 +23,6 @@ a reserved area of 21x16mm (for an optional MPU6050 board). orientation top-down
 a reserved area for the xia board on the right side. orientation left-right. USB connector on the right. Does not extend outside the main board.
 - The XIA could be either soldered or pluged-in using headers
 
-The MAX9924 should be placed as close to the input header connector. header connector should be available to test the VR+, VR-, IN+, IN- and COUT
+The MAX9924 should be placed as close to the input header connector. test pads on the bottom side for IN+, IN-, COUT and GND (VR+ and VR- are measured on the header connector). MAX9924 in Mode A2
 use SMD0805 resistor for the MAX9924 schema
 
