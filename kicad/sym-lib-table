@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "BanditBLE")(type "KiCad")(uri "${KIPRJMOD}/BanditBLE.kicad_sym")(options "")(descr "BanditBLE project symbols (XIAO nRF52840, MAX9924)"))
+)

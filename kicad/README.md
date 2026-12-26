@@ -1,0 +1,114 @@
+# BanditBLE GSF650 – KiCad project
+
+KiCad project for the BanditBLE board, built from the spec in `../CLAUDE.md`, `src/config.h` and the MAX9924 datasheet.
+
+Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format; KiCad 8/9 will offer to upgrade them.
+
+| File | Contents |
+|---|---|
+| `BanditBLE.kicad_sch` | Full schematic (A3, one sheet) |
+| `BanditBLE.kicad_pcb` | **30 × 70 mm**, 2 layers. Footprints placed and netted, GND pour on both layers, **not routed** |
+| `BanditBLE.kicad_sym`, `BanditBLE.pretty/` | Project symbols (XIAO nRF52840, MAX9924), XIAO hybrid footprint, MPU6050 area footprint (21 × 16 mm), 2.0 mm mounting hole |
+| `BanditBLE_schematic.pdf`, `BanditBLE_pcb_preview.png` | Quick-look exports (PCB: top, then bottom mirrored) |
+| `generator/` | Python scripts that produced the files (`design.py` holds every part and net) |
+
+## Board layout (x from the left edge, y from the top edge)
+
+| Item | Side | Position |
+|---|---|---|
+| J1 harness header, 6 × 2.54 mm | top | left edge, x = 1.9, pins 1→6 top to bottom |
+| 12 V input protection (F1, D1, D2) | top | top-left, along the upper edge |
+| MAX9924 (U3) + its 0805 parts | top | right next to J1 |
+| R-78E 5 V regulator (U2) + C3/C4 + D3 | top | bottom-left (tall part, kept outside the MPU area) |
+| J6 LED female header, 2 pins | top | x = 24, top-down, centred (pins at y = 13.73 / 16.27) |
+| MPU6050 area 16 × 21 mm (H1) | top | x 26…42, y 4.5…25.5. Holes Ø 2.0 mm in its right corners: (39.46, 7.04) and (39.46, 22.96) |
+| LED driver (Q1, R50–R52), I²C pull-ups (R40/R41, DNP) | top | inside the MPU area, upper half (low SMD parts) |
+| Speed input (R20, D20, C20, R21 DNP) | top | inside the MPU area, lower half |
+| J5 MPU6050 I²C header, 5 pins | top | x = 43.9, right of the MPU area |
+| XIAO nRF52840 (U1) | top | right end, left-right, USB-C on the right edge, inside the outline |
+| C5/C6 3V3 decoupling | top | strip above the XIAO |
+| Gear divider (R30, R31, D30, C30) | top | MPU area, column between the two spacers (x ≈ 37…41) |
+| TP1–TP6 test pads (Ø 1.5 mm) | **bottom** | row at y = 4.5, x = 6…21, 3 mm apart |
+| Main board holes H2–H5, Ø 2.0 mm | — | corners, 2 mm from the edges |
+
+Bottom side rule: no component closer than 3 mm to the top and bottom edges (all bottom courtyards within y 3…27).
+
+The MPU board sits 5 mm above the main board on spacers and has no parts underneath, so low SMD parts (< ~4 mm) are allowed in its area. Only the spacers (Ø 5 mm, top) and screw heads (Ø 4.4 mm, bottom) are kept clear.
+
+## Harness connector J1
+
+| Pin | Signal |
+|---|---|
+| 1 | +12 V after contact |
+| 2 | GND |
+| 3 | VR+ (ECU pin 14, CKP+ B/Y) |
+| 4 | VR− (ECU pin 31, CKP− B/R) |
+| 5 | GEAR, 0–5 V |
+| 6 | SPEED (optional) |
+
+## Test pads (bottom side)
+
+`TP1 VR+  TP2 VR−  TP3 IN+  TP4 IN−  TP5 COUT  TP6 GND`, left to right as seen from the top.
+
+## Blocks
+
+- **Power**: J1-2 12 V (net 12V_IN) → F1 1206L050/24WR polyfuse (12V_F) → D1 SS34 (reverse polarity) → D2 SMBJ18CA TVS → U2 RECOM R-78E5.0-0.5 → +5 V (MAX9924, LED) → D3 SS14 → XIAO 5V pin.
+  D3 stops USB VBUS from back-feeding the regulator. On USB alone, the MAX9924 and the LED are unpowered. The R-78E accepts 7–28 V input.
+- **Crank (VR)**: J1-3/4 → 10k/10k + 1 nF → MAX9924 Mode A1 (datasheet fig. 2: ZERO_EN = INT_THRS = VCC, BIAS = 1k/1k with 10 µF ∥ 100 nF). All resistors 0805.
+  COUT is open-drain, pulled up to **3V3** (R14), so the nRF52 never sees 5 V. Input impedance is high (10k + 100k internal), so tapping the CKP in parallel with the ECU is fine.
+- **Speed (optional)**: J1-6 → R20 100k → D3, with a BAT54S clamp (D20) to 3V3/GND and C20 1 nF to GND.
+  High-impedance input: it draws only ~90 µA from the bike's speed line at 12 V, so it does not disturb the speedometer. 5 V or 12 V pulses are clamped to the 3V3 rail. τ = 0.1 ms, much shorter than the ~2 ms between pulses at 50 km/h. The signal is **not inverted**.
+  R21 10k (pull-up from SPEED_IN to 3V3) is **DNP**: fit it only if the speed sensor is open-collector with no pull-up on the bike side.
+  (The TLP291 opto was removed: with a common ground it gave no isolation and loaded the sensor line with 8–23 mA.)
+- **Gear (0–5 V)**: J1-5 → fixed divider R30 68k / R31 100k (1 %) → A2. Ratio 0.595: 5 V gives 2.98 V, and 5.5 V (ECU sensor supply at +10 %) gives 3.27 V.
+  It loads the ECU signal with only ~30 µA. The BAT54S clamps A2 to 3V3/GND, and C30 100 nF gives the ADC a low-impedance source (Thevenin ~40k, τ ≈ 4 ms).
+  **Recalibrate `DEFAULT_GEAR1..6`** (ADC value = 0.595 × input voltage).
+- **Connection-state LED**: J6 female header, pin 1 anode (top), pin 2 cathode. Driven by D6 through a 2N7002 on the low side (R51 100 Ω gate, R52 100k pull-down), powered from +5 V through R50 220 Ω (~13 mA for a red 3 mm LED).
+- **IMU**: J5 `3V3 GND SDA SCL INT`. R40/R41 4.7k I²C pull-ups are DNP because GY-521 boards already have them.
+
+## Pin map – firmware changes required
+
+| XIAO pin | nRF pin | Net | `src/config.h` |
+|---|---|---|---|
+| D0 | P0.02 | CRANK | `CRANKSHAFT_INT_PIN 2` → **`0`** |
+| D1 | P0.03 | MPU_INT | new define (e.g. `IMU_INT_PIN 1`) |
+| D2/A2 | P0.28 | GEAR | `GEAR_PIN PIN_A2` (unchanged) |
+| D3 | P0.29 | WHEEL / SPEED | `WHEEL_INT_PIN 5` → **`3`** |
+| D4 / D5 | P0.04 / P0.05 | SDA / SCL | `IMU_I2C_SDA 4`, `IMU_I2C_SCL 5` (unchanged) |
+| D6 | P1.11 | LED_CTRL | `LED_PIN` → **`6`**, `LED_ON HIGH`, `LED_OFF LOW` (the MOSFET is active-high) |
+
+## XIAO mounting
+
+`Seeed_XIAO_THT` is a hybrid footprint for the 21 × 17.8 mm module (2 × 7 pins, 2.54 mm pitch, rows at ±7.62 mm):
+- **Soldered directly**: each pin has an SMD land 3.0 × 1.6 mm extending 1 mm outward (Seeed land pattern). The castellated half-holes on the module edges sit on these lands.
+- **Plugged in on headers**: the same pins also have a THT pad (Ø 1.7 mm, drill 1.0 mm) for 2.54 mm headers.
+
+If you solder it flat, keep the top copper under the module covered by solder mask (no vias or exposed pads): the XIAO has pads on its underside (battery, NFC, SWD).
+
+## Net classes and copper
+
+Net class patterns use wildcards: KiCad names local labels with a `/` prefix (`/12V_IN`), so exact names would not match.
+`BanditBLE.kicad_dru` holds a custom DRC rule allowing 0.15 mm between the pads of the MSOP-10 (U3).
+
+
+| Net class | Nets | Track | Clearance |
+|---|---|---|---|
+| Power12V | `*12V*` (12V_IN, 12V_F, +12V) | 0.5 mm | 0.25 mm |
+| Supply5V | `+5V`, `*5V_XIAO` | 0.3 mm | 0.2 mm |
+| Default | everything else, incl. GND | 0.25 mm | 0.2 mm |
+
+GND is mostly carried by the two pours (clearance 0.2 mm, thermal spokes 0.35 mm, isolated islands removed). 33 GND stitching vias (0.6/0.3 mm) are pre-placed: one next to each SMD GND pad, plus some spread over the board. None are under the XIAO, the spacers or the mounting holes.
+
+Passive references (R, C, D, Q, F) are on the fab layer to keep the silkscreen clean. Connector and IC references stay on the silkscreen.
+
+## Still to do in KiCad
+
+1. Route (net classes are already set), then press **B** to fill the zones. The stitching vias only connect once the zones are filled.
+2. Run ERC and DRC.
+3. Check the XIAO footprint and the MPU hole positions against your modules.
+4. Tidy the silkscreen reference texts. On this dense board some sit on pads.
+
+## Regenerating
+
+`cd generator && python3 gen_sch.py ../BanditBLE.kicad_sch && python3 gen_pcb.py ..`
+(needs KiCad 7's `pcbnew` Python module and `/usr/share/kicad` libraries). Regenerating overwrites manual edits, including routing.

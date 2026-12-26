@@ -1,0 +1,4 @@
+(version 1)
+(rule "MSOP-10 fine pitch (U3)"
+  (condition "A.Parent == 'U3' && B.Parent == 'U3'")
+  (constraint clearance (min 0.15mm)))
