@@ -3940,7 +3940,7 @@
 		)
 		(uuid "0674bc73-41b8-4995-b0ce-d95d89622164")
 	)
-	(text "CRANK  VR sensor -> MAX9924 Mode A1 (ZERO_EN = INT_THRS = VCC, BIAS = VCC/2)"
+	(text "CRANK  VR sensor -> MAX9924 Mode A2 (ZERO_EN = INT_THRS = BIAS = GND, internal 2.5 V reference)"
 		(exclude_from_sim no)
 		(at 25.4 127 0)
 		(effects
@@ -3962,7 +3962,7 @@
 		)
 		(uuid "1b2c71f9-ff53-4e03-86d8-7a24c9e066a1")
 	)
-	(text "Per CLAUDE.md. MAX9924 Mode A1 (datasheet fig. 2). All MAX9924 resistors 0805."
+	(text "Per CLAUDE.md. MAX9924 Mode A2 (datasheet fig. 3). All MAX9924 resistors 0805."
 		(exclude_from_sim no)
 		(at 25.4 21.59 0)
 		(effects
@@ -4232,26 +4232,6 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 166.37) (xy 195.58 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "166a0e73-7eef-442b-be36-0862e4405050")
-	)
-	(wire
-		(pts
-			(xy 182.88 146.05) (xy 182.88 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b072fc1-5492-4f35-873f-b2f3e8fa07b0")
-	)
-	(wire
-		(pts
 			(xy 127 229.87) (xy 127 227.33)
 		)
 		(stroke
@@ -4362,16 +4342,6 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 173.99) (xy 208.28 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "36b36d5d-09af-4047-b721-9b8bb0db8200")
-	)
-	(wire
-		(pts
 			(xy 76.2 237.49) (xy 76.2 240.03)
 		)
 		(stroke
@@ -4412,16 +4382,6 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 138.43) (xy 182.88 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4930f2b8-f39d-4f38-b0d7-02838b34b780")
-	)
-	(wire
-		(pts
 			(xy 162.56 60.96) (xy 165.1 60.96)
 		)
 		(stroke
@@ -4459,16 +4419,6 @@
 			(type default)
 		)
 		(uuid "54e1712b-7926-409d-92e6-e27e615ebfad")
-	)
-	(wire
-		(pts
-			(xy 182.88 166.37) (xy 182.88 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57a314aa-83ee-4300-8040-d3499b69fee1")
 	)
 	(wire
 		(pts
@@ -4519,16 +4469,6 @@
 			(type default)
 		)
 		(uuid "5eb75afe-4fa4-449f-8132-466f0b041e77")
-	)
-	(wire
-		(pts
-			(xy 208.28 166.37) (xy 208.28 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61344d3e-ce21-4f57-b754-c6d58ca35a2f")
 	)
 	(wire
 		(pts
@@ -4702,16 +4642,6 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 173.99) (xy 182.88 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8db5bee4-78d6-4682-9a8b-f70fba6e22f0")
-	)
-	(wire
-		(pts
 			(xy 195.58 143.51) (xy 195.58 146.05)
 		)
 		(stroke
@@ -4879,16 +4809,6 @@
 			(type default)
 		)
 		(uuid "b343f3f3-40c1-438d-9ca3-b7aa5dc12d4a")
-	)
-	(wire
-		(pts
-			(xy 195.58 173.99) (xy 195.58 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b760d473-6d0c-4076-9a2d-3c8f44fc7b38")
 	)
 	(wire
 		(pts
@@ -5270,16 +5190,6 @@
 		)
 		(uuid "0bc60f09-6573-4c57-90be-8f415f353ec2")
 	)
-	(label "VBIAS"
-		(at 195.58 163.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0e2663f0-51b6-41af-846e-198e426ecced")
-	)
 	(label "WHEEL"
 		(at 304.8 71.12 0)
 		(effects
@@ -5349,16 +5259,6 @@
 			(justify right bottom)
 		)
 		(uuid "2ec10602-28fe-4946-954a-683092f5646c")
-	)
-	(label "VBIAS"
-		(at 121.92 160.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3129a13c-58d0-4828-ba7d-a97a78431a10")
 	)
 	(label "SCL"
 		(at 274.32 71.12 180)
@@ -5470,16 +5370,6 @@
 		)
 		(uuid "638dd9a7-20b1-4244-8ebc-3f92abdfed26")
 	)
-	(label "VBIAS"
-		(at 208.28 163.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "72aa30bc-b744-4683-a9de-0bcb44d9abc3")
-	)
 	(label "LED_K"
 		(at 393.7 68.58 180)
 		(effects
@@ -5540,16 +5430,6 @@
 		)
 		(uuid "91bb09bc-c359-4db6-9401-da3bfa04c436")
 	)
-	(label "VBIAS"
-		(at 182.88 163.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9596d4b7-6059-423f-9abd-62bc2e639f7c")
-	)
 	(label "VRS_P"
 		(at 33.02 96.52 180)
 		(effects
@@ -5579,16 +5459,6 @@
 			(justify right bottom)
 		)
 		(uuid "9f890293-9462-4fe0-a9c7-7c8857bd9180")
-	)
-	(label "VBIAS"
-		(at 182.88 148.59 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9fb861a4-b8bf-49fa-ba15-b8a7719a2fb7")
 	)
 	(label "LED_A"
 		(at 393.7 66.04 180)
@@ -6054,162 +5924,6 @@
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
 					(reference "TP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 195.58 170.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0a313476-c2ef-4d64-99b1-720fe367fc40")
-		(property "Reference" "C11"
-			(at 196.215 167.64 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10uF"
-			(at 196.215 172.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 196.5452 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 195.58 170.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "367161e7-0b4c-40e0-b775-c8752cc5f4a3")
-		)
-		(pin "2"
-			(uuid "e89d0369-8056-4696-9fb5-e95d1f8f42b6")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "C11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 182.88 135.89 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0b35c7e8-553d-4149-a403-aece068643f3")
-		(property "Reference" "#PWR030"
-			(at 182.88 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 182.88 132.334 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 182.88 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 182.88 135.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cbc5fc11-ec7a-4f62-9cb1-9745d1ed7188")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -6914,160 +6628,6 @@
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
 					(reference "#PWR051")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 182.88 176.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2d1c632a-dd0f-4b69-9d71-2225d379e791")
-		(property "Reference" "#PWR031"
-			(at 182.88 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 182.88 180.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 182.88 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 182.88 176.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a58efaec-7bd2-43b9-bb94-fd33d6edeb4f")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "#PWR031")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 182.88 170.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2d6f0c2f-e38a-42c9-85a2-37caa18d0ef9")
-		(property "Reference" "R13"
-			(at 184.912 170.18 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 182.88 170.18 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 181.102 170.18 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 182.88 170.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "15910896-6979-4b5a-9cdb-abd12855e27a")
-		)
-		(pin "2"
-			(uuid "328ecbfe-bcbf-4fa6-b31e-676388f86217")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -8871,162 +8431,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 208.28 170.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7aa5e0ad-2468-47ed-9645-2fc91445c062")
-		(property "Reference" "C12"
-			(at 208.915 167.64 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 208.915 172.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 209.2452 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 208.28 170.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1ef6ec6f-a32a-4f68-ac4a-664adc96b07c")
-		)
-		(pin "2"
-			(uuid "bb5b70d2-6df3-4682-baaf-006385a672c4")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "C12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 152.4 165.1 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7ac2e14f-d0a6-41f4-9596-5d616b0b5ac0")
-		(property "Reference" "#PWR028"
-			(at 148.59 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 155.956 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b29add60-f3d5-4a22-bc88-1087e1cb3725")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "#PWR028")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 137.16 142.24 0)
 		(unit 1)
@@ -10749,84 +10153,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 182.88 142.24 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a36a0990-6bb9-4497-8d1c-e3664e012732")
-		(property "Reference" "R12"
-			(at 184.912 142.24 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 182.88 142.24 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 181.102 142.24 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 182.88 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "13dca320-e569-407e-a17a-269b3be15768")
-		)
-		(pin "2"
-			(uuid "e1f7475d-2ceb-4727-a858-e157b89b2543")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Mechanical:MountingHole")
 		(at 335.28 233.68 0)
 		(unit 1)
@@ -11235,82 +10561,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 152.4 160.02 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aec71534-df2b-464f-8e63-9f65794f594c")
-		(property "Reference" "#PWR027"
-			(at 148.59 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 155.956 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "749171ae-d52f-4d38-b971-dee086c7eaad")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "#PWR027")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 116.84 233.68 270)
 		(unit 1)
@@ -11681,158 +10931,6 @@
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
 					(reference "#PWR012")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 195.58 176.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bacde624-9d3d-4dc1-8629-aa3186aa08b6")
-		(property "Reference" "#PWR032"
-			(at 195.58 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 195.58 180.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 195.58 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 195.58 176.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "48897b22-4303-4679-a3e1-f789aa677b0c")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "#PWR032")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 208.28 176.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bb74e76f-8da2-4de2-bd1a-668a04fd12cd")
-		(property "Reference" "#PWR033"
-			(at 208.28 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 208.28 180.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 208.28 176.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8d3a5870-678b-4fe8-80f3-d8ac48738be9")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -13763,6 +12861,234 @@
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
 					(reference "C20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 121.92 160.02 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cf837f6d-609c-42c3-bf79-ad1cb6e7effc")
+		(property "Reference" "#PWR030"
+			(at 115.57 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 118.11 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3b075043-e3a4-4d3a-8f9a-d737c1b02c98")
+		)
+		(instances
+			(project "BanditBLE"
+				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
+					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.4 160.02 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d893310e-8b14-4510-9a58-a8041a0fc941")
+		(property "Reference" "#PWR027"
+			(at 158.75 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 156.21 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6f140661-b46d-480c-978c-c11881530071")
+		)
+		(instances
+			(project "BanditBLE"
+				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
+					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.4 165.1 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a536f15b-ac13-47d2-ac28-d84c687695e9")
+		(property "Reference" "#PWR028"
+			(at 158.75 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 156.21 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "86f48b3b-e89a-4e70-b168-47055598d293")
+		)
+		(instances
+			(project "BanditBLE"
+				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
