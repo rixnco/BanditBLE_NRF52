@@ -4028,7 +4028,7 @@
 		)
 		(uuid "732f294c-33d7-4c44-8d4a-97bf5e79f4e4")
 	)
-	(text "COUT is open-drain: pulled up to 3V3 by R14, so the GPIO never sees 5 V.\nTP1-TP6 test pads (bottom side): VR+, VR-, IN+, IN-, COUT, GND."
+	(text "COUT is open-drain: pulled up to 3V3 by R14, so the GPIO never sees 5 V.\nTP1-TP4 test pads (bottom side): IN+, IN-, COUT, GND."
 		(exclude_from_sim no)
 		(at 25.4 187.96 0)
 		(effects
@@ -4629,26 +4629,6 @@
 			(type default)
 		)
 		(uuid "7bf323fa-ed9c-4049-a69c-d25d3abf584a")
-	)
-	(wire
-		(pts
-			(xy 22.86 162.56) (xy 22.86 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ca003c9-f03d-40a2-987e-6e49aecee5fa")
-	)
-	(wire
-		(pts
-			(xy 15.24 162.56) (xy 15.24 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7d893a01-93d3-4384-b107-08d2041034ce")
 	)
 	(wire
 		(pts
@@ -5480,16 +5460,6 @@
 		)
 		(uuid "5b465556-44ea-4543-a1b5-e27b7177d9d7")
 	)
-	(label "VRS_P"
-		(at 15.24 165.1 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "637b6bc9-8262-4162-b0e9-fb13836ea2a0")
-	)
 	(label "GEAR_IN"
 		(at 60.96 227.33 90)
 		(effects
@@ -5780,16 +5750,6 @@
 		)
 		(uuid "e08b1eab-82a4-4fb9-a293-2f063981ab7e")
 	)
-	(label "VRS_N"
-		(at 22.86 165.1 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e221af4e-f1a7-49df-8fbd-968099855088")
-	)
 	(label "VR_INN"
 		(at 73.66 158.75 270)
 		(effects
@@ -6035,7 +5995,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "07608c70-d3fe-43d6-8985-614bac6abfab")
-		(property "Reference" "TP3"
+		(property "Reference" "TP1"
 			(at 30.48 155.702 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6093,7 +6053,7 @@
 		(instances
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "TP3")
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -6802,81 +6762,6 @@
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
 					(reference "J1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 22.86 162.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "26350ab2-7225-4f1d-b5d7-c8c7bcfcc8c7")
-		(property "Reference" "TP2"
-			(at 22.86 155.702 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VR-"
-			(at 22.86 157.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 27.94 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 27.94 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 22.86 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "25672249-39b4-4d1a-abfd-750ea01c11c4")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -7888,81 +7773,6 @@
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
 					(reference "#FLG01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 15.24 162.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "583228a9-e04a-4951-95a8-37bfc9b1651b")
-		(property "Reference" "TP1"
-			(at 15.24 155.702 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VR+"
-			(at 15.24 157.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 20.32 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 20.32 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 15.24 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8400ea26-ba4b-4aeb-a7d9-d4befc58bd84")
-		)
-		(instances
-			(project "BanditBLE"
-				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -9375,7 +9185,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "80e6f4b9-3aa6-4abe-a7d4-8b1897e7b52f")
-		(property "Reference" "TP6"
+		(property "Reference" "TP4"
 			(at 53.34 155.702 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9433,7 +9243,7 @@
 		(instances
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "TP6")
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -10260,7 +10070,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9690baa3-175f-4fee-b255-2a5fd4591def")
-		(property "Reference" "TP4"
+		(property "Reference" "TP2"
 			(at 38.1 155.702 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10318,7 +10128,7 @@
 		(instances
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "TP4")
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -10490,7 +10300,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "99988e4d-3f71-48bc-b12d-e80fb19071d4")
-		(property "Reference" "TP5"
+		(property "Reference" "TP3"
 			(at 45.72 155.702 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10548,7 +10358,7 @@
 		(instances
 			(project "BanditBLE"
 				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
-					(reference "TP5")
+					(reference "TP3")
 					(unit 1)
 				)
 			)
