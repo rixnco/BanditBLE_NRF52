@@ -296,7 +296,7 @@
 				)
 			)
 			(property "Value" "Seeed_XIAO_nRF52840"
-				(at 0 -11.43 0)
+				(at 0 -21.59 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -327,7 +327,7 @@
 					)
 				)
 			)
-			(property "Description" "Seeed Studio XIAO nRF52840 (Sense) module, 14 edge pins"
+			(property "Description" "Seeed Studio XIAO nRF52840 (Sense) module, 14 edge pins + 4 SWD bottom pads"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -352,7 +352,7 @@
 			(symbol "XIAO_nRF52840_0_1"
 				(rectangle
 					(start -10.16 10.16)
-					(end 10.16 -10.16)
+					(end 10.16 -20.32)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -616,6 +616,78 @@
 						)
 					)
 					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -10.16 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -12.7 180)
+					(length 2.54)
+					(name "RST"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -15.24 180)
+					(length 2.54)
+					(name "SWCLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -17.78 180)
+					(length 2.54)
+					(name "SWDIO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4302,9 +4374,9 @@
 		)
 		(uuid "120e07f0-68aa-44a2-99b3-03385f534886")
 	)
-	(text "Pin map (Arduino numbering), matches src/config.h:\nD0 (P0.02)  GEAR      gear divider      GEAR_PIN PIN_A0\nD1 (P0.03)  SPEED     speed input       WHEEL_INT_PIN 1\nD2 (P0.28)  LED_CTRL  connection LED    CONN_LED_PIN 2, active high\nD3 (P0.29)  MPU_INT   MPU6050 INT       IMU_INT_PIN 3\nD4/D5       SDA/SCL   MPU6050           IMU_I2C_SDA 4 / IMU_I2C_SCL 5\nD6 (P1.11)  CRANK     MAX9924 COUT      CRANKSHAFT_INT_PIN 6\nD7/D8       UART_TX / UART_RX (J2)\nD10 (P1.15) BTN       button SW1        BUTTON_PIN 10, internal pull-up, pressed = LOW\nD3 Schottky prevents back-feeding USB VBUS. On USB only, MAX9924 and LED are unpowered."
+	(text "Pin map (Arduino numbering), matches src/config.h:\nD0 (P0.02)  GEAR      gear divider      GEAR_PIN PIN_A0\nD1 (P0.03)  SPEED     speed input       WHEEL_INT_PIN 1\nD2 (P0.28)  LED_CTRL  connection LED    CONN_LED_PIN 2, active high\nD3 (P0.29)  MPU_INT   MPU6050 INT       IMU_INT_PIN 3\nD4/D5       SDA/SCL   MPU6050           IMU_I2C_SDA 4 / IMU_I2C_SCL 5\nD6 (P1.11)  CRANK     MAX9924 COUT      CRANKSHAFT_INT_PIN 6\nD7/D8       UART_RX / UART_TX (J2)\nD10 (P1.15) BTN       button SW1        BUTTON_PIN 10, internal pull-up, pressed = LOW\nSWD pads (bottom of the XIAO): plated holes 15-18, soldered from below, used as test pads\nD3 Schottky prevents back-feeding USB VBUS. On USB only, MAX9924 and LED are unpowered."
 		(exclude_from_sim no)
-		(at 231.14 101.6 0)
+		(at 231.14 116.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4466,6 +4538,28 @@
 			(justify left bottom)
 		)
 		(uuid "e5bc8025-a010-41ce-8a27-e47caff7b1cf")
+	)
+	(no_connect
+		(at 302.26 78.74)
+		(uuid "696b1840-4be0-48b7-945c-18a020cfa595")
+	)
+	(no_connect
+		(at 302.26 81.28)
+		(uuid "b1d70a00-5e22-44c1-a9b0-0c7168aedd2c")
+	)
+	(no_connect
+		(at 302.26 83.82)
+		(uuid "b43cb720-b952-476f-a3d8-985a293a2c94")
+	)
+	(wire
+		(pts
+			(xy 302.26 76.2) (xy 304.8 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b75cc41d-a7f8-4bd9-81a1-126a42c14f44")
 	)
 	(no_connect
 		(at 302.26 68.58)
@@ -5745,7 +5839,7 @@
 		)
 		(uuid "316c72b1-52a4-4aaf-9051-1c100448a540")
 	)
-	(label "UART_RX"
+	(label "UART_TX"
 		(at 304.8 71.12 0)
 		(effects
 			(font
@@ -6095,7 +6189,7 @@
 		)
 		(uuid "d812c2da-59c9-4e21-9552-5d1fab55efd2")
 	)
-	(label "UART_TX"
+	(label "UART_RX"
 		(at 304.8 73.66 0)
 		(effects
 			(font
@@ -6204,6 +6298,82 @@
 			(justify right bottom)
 		)
 		(uuid "fc11ca7c-bbf7-45cf-9073-819b461d124a")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 304.8 76.2 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a8152827-19b7-428f-91c9-bd98d75f1188")
+		(property "Reference" "#PWR055"
+			(at 311.15 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 308.61 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 304.8 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 304.8 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 304.8 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a794ccd2-167b-4506-ab0e-93f81c9f7420")
+		)
+		(instances
+			(project "BanditBLE"
+				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
+					(reference "#PWR055")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
@@ -9653,7 +9823,7 @@
 			)
 		)
 		(property "Value" "Seeed XIAO nRF52840 Sense"
-			(at 289.56 77.47 0)
+			(at 289.56 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9735,6 +9905,18 @@
 		)
 		(pin "14"
 			(uuid "1341a637-60f4-4ac0-b600-a62a6da39cc6")
+		)
+		(pin "15"
+			(uuid "e7c10a42-cbbc-4b0d-84ac-ee3d83e5ecad")
+		)
+		(pin "16"
+			(uuid "39e63031-73c5-4a94-88ba-83aa4d7b8f61")
+		)
+		(pin "17"
+			(uuid "61f77376-0fb9-4a71-90ec-532777a9ac0a")
+		)
+		(pin "18"
+			(uuid "7b3795a1-6fbd-4bcf-b220-a14135dd648b")
 		)
 		(instances
 			(project "BanditBLE"

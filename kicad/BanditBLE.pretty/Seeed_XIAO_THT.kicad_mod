@@ -45,4 +45,10 @@
   (pad "7" smd roundrect (at -8.62 7.62) (size 3.0 1.6) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25))
   (pad "8" thru_hole circle (at 7.62 7.62) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))
   (pad "8" smd roundrect (at 8.62 7.62) (size 3.0 1.6) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25))
+  (pad "15" thru_hole circle (at 1.27 -6.03) (size 1.8 1.8) (drill 1.2) (layers "*.Cu" "*.Mask"))
+  (pad "16" thru_hole circle (at -1.27 -6.03) (size 1.8 1.8) (drill 1.2) (layers "*.Cu" "*.Mask"))
+  (pad "17" thru_hole circle (at 1.27 -8.57) (size 1.8 1.8) (drill 1.2) (layers "*.Cu" "*.Mask"))
+  (pad "18" thru_hole circle (at -1.27 -8.57) (size 1.8 1.8) (drill 1.2) (layers "*.Cu" "*.Mask"))
+  (model "${KIPRJMOD}/BanditBLE.3dshapes/Seeed_XIAO_nRF52840_Sense.step"
+    (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

@@ -23,6 +23,7 @@ a reserved area of 21x16mm (for an optional MPU6050 board). orientation top-down
 a reserved area for the xia board on the right side. orientation vertical: antenna on the bottom edge of the main board (no copper under it), USB connector pointing up. Does not extend outside the main board.
 - The XIA could be either soldered or pluged-in using headers
 - expose a 3 pins UART connector (JST ZH 1.5 mm) on the right edge: GND, RX, TX
+- the XIAO SWD bottom pads (GND, RST, SWCLK, SWDIO) are reachable from the bottom side thru 4 plated holes (test pads, no connector)
 - an SMD push button SW1 on the top edge, right next to the 5V protection diode, connected to XIAO pin 11 (D10)
 
 The MAX9924 should be placed as close to the input header connector. test pads on the bottom side for IN+, IN-, COUT and GND (VR+ and VR- are measured on the header connector). MAX9924 in Mode A2

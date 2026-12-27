@@ -9,6 +9,7 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | `BanditBLE.kicad_sch` | Full schematic (A3, one sheet) |
 | `BanditBLE.kicad_pcb` | **30 × 70 mm**, 2 layers. Fully routed, GND pour on both layers, DRC clean |
 | `BanditBLE.kicad_sym`, `BanditBLE.pretty/` | Project symbols (XIAO nRF52840, MAX9924), XIAO hybrid footprint, MPU6050 area footprint (21 × 16 mm), 2.0 mm mounting hole |
+| `BanditBLE.3dshapes/` | 3D models: XIAO nRF52840 Sense (from `doc/`, re-oriented to match the footprint), JST ZH headers J2 and J5 (KiCad ships none: official JST models from `doc/jst/`, re-oriented to match the footprints) |
 | `BanditBLE_schematic.pdf`, `BanditBLE_pcb_preview.png` | Quick-look exports of the **first, unrouted version** (outdated: re-export from KiCad) |
 | `generator/` | Python scripts that produced the files (`design.py` holds every part and net) |
 
@@ -22,15 +23,15 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | R-78E 5 V regulator (U2) + C1–C4 | top | upper edge, x ≈ 11.5…23.5 (tall part, kept outside the MPU area) |
 | SW1 push button, SMD 6 × 3.5 mm, 2 pads (C&K PTS636, 2.5 mm high) | top | upper edge, x ≈ 35.4, right next to D3, just outside the MPU area |
 | D3 (5 V to the XIAO) | top | upper edge, x ≈ 27, right of U2 |
-| J6 LED female header, 2 pins | top | x = 24, top-down, centred (pins at y = 15.0 / 17.54) |
+| J6 LED female header, 2 pins | top | x = 24, top-down, centred on the board height (pins at y = 13.73 / 16.27) |
 | MPU6050 area 16 × 21 mm (H1) | top | x 26…42, y 4.5…25.5. Holes Ø 2.0 mm in its right corners: (39.46, 7.04) and (39.46, 22.96) |
-| LED driver (Q1, R51, R52) | top | inside the MPU area, lower part (y ≈ 22.5). R50 is above J6 |
+| LED driver (Q1, R51, R52) | top | inside the MPU area, lower part (y ≈ 22.5). R50 is above J6, slightly to the right |
 | I²C pull-ups (R40/R41, DNP) | top | x ≈ 40, left of J5 |
 | Speed input (R20, D20, C20, R21 DNP) | top | inside the MPU area, middle (y ≈ 15) |
-| J5 MPU6050 I²C connector, JST ZH 1.5 mm, 5 pins (B5B-ZR, vertical) | top | x = 44.44, between the MPU area and the XIAO, pin 1 (3V3) at the top |
+| J5 MPU6050 I²C connector, JST ZH 1.5 mm, 5 pins (**B5B-ZR-3.4**, vertical) | top | x = 44.44, between the MPU area and the XIAO, pin 1 (3V3) at the top |
 | XIAO nRF52840 (U1) | top | right end, vertical: antenna at the bottom edge, USB-C pointing up, 7.7 mm inside the outline |
 | USB access area | both | x 49.6…62.6, y 0…7.7: kept free of parts and tracks for the USB plug |
-| J2 UART connector, JST ZH 1.5 mm, 3 pins (B3B-ZR, vertical) | top | right edge, x = 67.75, pin 1 (GND) at the bottom. The housing is flush with the board edge |
+| J2 UART connector, JST ZH 1.5 mm, 3 pins (**B3B-ZR-3.4**, vertical) | top | right edge, x = 67.75, pin 1 (GND) at the bottom. The housing is flush with the board edge |
 | C5/C6 3V3 decoupling | top | right edge, next to the XIAO 3V3 and GND pins |
 | `XIAO_ANTENNA` keepout | both | x 50.1…62.1, y 25.95…30: no pour, tracks or vias under the XIAO antenna |
 | Gear divider (R30, R31, D30, C30) | top | inside the MPU area, upper part (y ≈ 8.75) |
@@ -54,15 +55,19 @@ The MPU board sits 5 mm above the main board on spacers and has no parts underne
 
 The pin names are printed on the bottom side.
 
+## JST ZH connectors J2 and J5
+
+The board is 1.6 mm thick: order the headers with the 3.4 mm soldering length, **B3B-ZR-3.4** (J2) and **B5B-ZR-3.4** (J5). JST specifies the plain B3B-ZR / B5B-ZR (2.7 mm) for boards of 0.6 to 1.2 mm. Mating housings: ZHR-3 and ZHR-5.
+
 ## UART connector J2
 
 | Pin | Signal |
 |---|---|
 | 1 | GND |
-| 2 | RX (XIAO input, D8) |
-| 3 | TX (XIAO output, D7) |
+| 2 | RX (XIAO input, D7) |
+| 3 | TX (XIAO output, D8) |
 
-3.3 V levels. The firmware does not use it yet: call `Serial1.setPins(8, 7)` before `Serial1.begin()`, because the default UART pins are used by other signals.
+3.3 V levels. The firmware does not use it yet: call `Serial1.setPins(7, 8)` (RX, TX) before `Serial1.begin()`, because the default TX pin (D6) is used by CRANK.
 
 ## Test pads (bottom side)
 
@@ -96,7 +101,7 @@ VR+ and VR− are measured on J1 pins 5 and 6.
 | D3 | P0.29 | MPU_INT | `IMU_INT_PIN 3` (declared, not used yet) |
 | D4 / D5 | P0.04 / P0.05 | SDA / SCL | `IMU_I2C_SDA 4`, `IMU_I2C_SCL 5` |
 | D6 | P1.11 | CRANK | `CRANKSHAFT_INT_PIN 6` |
-| D7 / D8 | P1.12 / P1.13 | UART_TX / UART_RX | not used yet |
+| D7 / D8 | P1.12 / P1.13 | UART_RX / UART_TX | not used yet |
 | D9 | P1.14 | free | |
 | D10 | P1.15 | BTN | `BUTTON_PIN 10` (declared, not used yet), `INPUT_PULLUP`, pressed = LOW |
 
@@ -108,7 +113,18 @@ Keep fast signals (I²C at 400 kHz) on D4/D5: Nordic recommends low-frequency si
 - **Soldered directly**: each pin has an SMD land 3.0 × 1.6 mm extending 1 mm outward (Seeed land pattern). The castellated half-holes on the module edges sit on these lands. The J2 and J5 housings are only 0.2 mm from the lands next to them: **solder the XIAO before J2 and J5**.
 - **Plugged in on headers**: the same pins also have a THT pad (Ø 1.7 mm, drill 1.0 mm) for 2.54 mm headers.
 
-If you solder it flat, keep the top copper under the module covered by solder mask (no vias or exposed pads): the XIAO has pads on its underside (battery, NFC, SWD).
+If you solder it flat, keep the top copper under the module covered by solder mask (no vias, and no exposed pads except the four SWD holes): the XIAO has pads on its underside (battery, NFC, SWD). Keep tracks away from the USB shell tabs too: x 51.35…52.25 and 59.95…60.85, y 8.9…10.7 and 13.1…14.9.
+
+**SWD pads**: four plated holes (pads 15–18 of U1, Ø 1.8 mm, drill 1.2 mm) sit under the XIAO bottom pads, at the positions given by Seeed for the nRF52840 (Sense) v1.0, and checked against its KiCad project of the v1.1. They do not fit the Plus versions without checking.
+
+| U1 pad | XIAO pad | Signal | Position | Bottom label |
+|---|---|---|---|---|
+| 15 | TP1 | GND | (57.37, 13.17) | GND |
+| 16 | TP2 | RST | (54.83, 13.17) | RST |
+| 17 | TP3 | SWCLK | (57.37, 10.63) | CLK |
+| 18 | TP5 | SWDIO | (54.83, 10.63) | DIO |
+
+Solder the XIAO flat first, then fill the holes with solder from the bottom side: they become the SWD test pads. With the XIAO on headers they are not connected.
 
 The USB-C connector sits 7.7 mm inside the board. A USB cable fits even with the module soldered flat, so the outline has no notch. Keep the USB access area free of parts.
 
