@@ -9,7 +9,7 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | `BanditBLE.kicad_sch` | Full schematic (A3, one sheet) |
 | `BanditBLE.kicad_pcb` | **30 × 70 mm**, 2 layers. Fully routed, GND pour on both layers, DRC clean |
 | `BanditBLE.kicad_sym`, `BanditBLE.pretty/` | Project symbols (XIAO nRF52840, MAX9924), XIAO hybrid footprint, MPU6050 area footprint (21 × 16 mm), 2.0 mm mounting hole |
-| `BanditBLE.3dshapes/` | 3D models: XIAO nRF52840 Sense (from `doc/`, re-oriented to match the footprint), JST ZH headers J2 and J5 (KiCad ships none: official JST models from `doc/jst/`, re-oriented to match the footprints) |
+| `BanditBLE.3dshapes/` | 3D models: XIAO nRF52840 Sense (from `doc/`, re-oriented to match the footprint), JST ZH headers J4 and J3 (KiCad ships none: official JST models from `doc/jst/`, re-oriented to match the footprints) |
 | `BanditBLE_schematic.pdf`, `BanditBLE_pcb_preview.png` | Quick-look exports of the **first, unrouted version** (outdated: re-export from KiCad) |
 | `generator/` | Python scripts that produced the files (`design.py` holds every part and net) |
 
@@ -23,15 +23,15 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | R-78E 5 V regulator (U2) + C1–C4 | top | upper edge, x ≈ 11.5…23.5 (tall part, kept outside the MPU area) |
 | SW1 push button, SMD 6 × 3.5 mm, 2 pads (C&K PTS636, 2.5 mm high) | top | upper edge, x ≈ 35.4, right next to D3, just outside the MPU area |
 | D3 (5 V to the XIAO) | top | upper edge, x ≈ 27, right of U2 |
-| J6 LED female header, 2 pins | top | x = 24, top-down, centred on the board height (pins at y = 13.73 / 16.27) |
+| J2 LED female header, 2 pins | top | x = 24, top-down, centred on the board height (pins at y = 13.73 / 16.27) |
 | MPU6050 area 16 × 21 mm (H1) | top | x 26…42, y 4.5…25.5. Holes Ø 2.0 mm in its right corners: (39.46, 7.04) and (39.46, 22.96) |
-| LED driver (Q1, R51, R52) | top | inside the MPU area, lower part (y ≈ 22.5). R50 is above J6, slightly to the right |
-| I²C pull-ups (R40/R41, DNP) | top | x ≈ 40, left of J5 |
+| LED driver (Q1, R51, R52) | top | inside the MPU area, lower part (y ≈ 22.5). R50 is above J2, slightly to the right |
+| I²C pull-ups (R40/R41, DNP) | top | x ≈ 40, left of J3 |
 | Speed input (R20, D20, C20, R21 DNP) | top | inside the MPU area, middle (y ≈ 15) |
-| J5 MPU6050 I²C connector, JST ZH 1.5 mm, 5 pins (**B5B-ZR-3.4**, vertical) | top | x = 44.44, between the MPU area and the XIAO, pin 1 (3V3) at the top |
+| J3 MPU6050 I²C connector, JST ZH 1.5 mm, 5 pins (**B5B-ZR-3.4**, vertical) | top | x = 44.44, between the MPU area and the XIAO, pin 1 (3V3) at the top |
 | XIAO nRF52840 (U1) | top | right end, vertical: antenna at the bottom edge, USB-C pointing up, 7.7 mm inside the outline |
 | USB access area | both | x 49.6…62.6, y 0…7.7: kept free of parts and tracks for the USB plug |
-| J2 UART connector, JST ZH 1.5 mm, 3 pins (**B3B-ZR-3.4**, vertical) | top | right edge, x = 67.75, pin 1 (GND) at the bottom. The housing is flush with the board edge |
+| J4 UART connector, JST ZH 1.5 mm, 3 pins (**B3B-ZR-3.4**, vertical) | top | right edge, x = 67.75, pin 1 (GND) at the bottom. The housing is flush with the board edge |
 | C5/C6 3V3 decoupling | top | right edge, next to the XIAO 3V3 and GND pins |
 | `XIAO_ANTENNA` keepout | both | x 50.1…62.1, y 25.95…30: no pour, tracks or vias under the XIAO antenna |
 | Gear divider (R30, R31, D30, C30) | top | inside the MPU area, upper part (y ≈ 8.75) |
@@ -55,11 +55,11 @@ The MPU board sits 5 mm above the main board on spacers and has no parts underne
 
 The pin names are printed on the bottom side.
 
-## JST ZH connectors J2 and J5
+## JST ZH connectors J4 and J3
 
-The board is 1.6 mm thick: order the headers with the 3.4 mm soldering length, **B3B-ZR-3.4** (J2) and **B5B-ZR-3.4** (J5). JST specifies the plain B3B-ZR / B5B-ZR (2.7 mm) for boards of 0.6 to 1.2 mm. Mating housings: ZHR-3 and ZHR-5.
+The board is 1.6 mm thick: order the headers with the 3.4 mm soldering length, **B3B-ZR-3.4** (J4) and **B5B-ZR-3.4** (J3). JST specifies the plain B3B-ZR / B5B-ZR (2.7 mm) for boards of 0.6 to 1.2 mm. Mating housings: ZHR-3 and ZHR-5.
 
-## UART connector J2
+## UART connector J4
 
 | Pin | Signal |
 |---|---|
@@ -87,9 +87,9 @@ VR+ and VR− are measured on J1 pins 5 and 6.
 - **Gear (0–5 V)**: J1-3 → fixed divider R30 68k / R31 100k (1 %) → A0. Ratio 0.595: 5 V gives 2.98 V, and 5.5 V (ECU sensor supply at +10 %) gives 3.27 V.
   It loads the ECU signal with only ~30 µA. The BAT54S clamps A0 to 3V3/GND, and C30 100 nF gives the ADC a low-impedance source (Thevenin ~40k, τ ≈ 4 ms).
   **Recalibrate `DEFAULT_GEAR1..6`** (ADC value = 0.595 × input voltage).
-- **Connection-state LED**: J6 female header, pin 1 anode (top), pin 2 cathode. Driven by D2 through a 2N7002 on the low side (R51 100 Ω gate, R52 100k pull-down), powered from +5 V through R50 220 Ω (~13 mA for a red 3 mm LED).
+- **Connection-state LED**: J2 female header, pin 1 anode (top), pin 2 cathode. Driven by D2 through a 2N7002 on the low side (R51 100 Ω gate, R52 100k pull-down), powered from +5 V through R50 220 Ω (~13 mA for a red 3 mm LED).
 - **Button**: SW1 connects D10 to GND when pressed. It has no external pull-up: the firmware must use `INPUT_PULLUP` and debounce it.
-- **IMU**: J5 `3V3 GND SDA SCL INT`. R40/R41 4.7k I²C pull-ups are DNP because GY-521 boards already have them.
+- **IMU**: J3 `3V3 GND SDA SCL INT`. R40/R41 4.7k I²C pull-ups are DNP because GY-521 boards already have them.
 
 ## Pin map (matches `src/config.h`)
 
@@ -110,7 +110,7 @@ Keep fast signals (I²C at 400 kHz) on D4/D5: Nordic recommends low-frequency si
 ## XIAO mounting
 
 `Seeed_XIAO_THT` is a hybrid footprint for the 21 × 17.8 mm module (2 × 7 pins, 2.54 mm pitch, rows at ±7.62 mm):
-- **Soldered directly**: each pin has an SMD land 3.0 × 1.6 mm extending 1 mm outward (Seeed land pattern). The castellated half-holes on the module edges sit on these lands. The J2 and J5 housings are only 0.2 mm from the lands next to them: **solder the XIAO before J2 and J5**.
+- **Soldered directly**: each pin has an SMD land 3.0 × 1.6 mm extending 1 mm outward (Seeed land pattern). The castellated half-holes on the module edges sit on these lands. The J4 and J3 housings are only 0.2 mm from the lands next to them: **solder the XIAO before J4 and J3**.
 - **Plugged in on headers**: the same pins also have a THT pad (Ø 1.7 mm, drill 1.0 mm) for 2.54 mm headers.
 
 If you solder it flat, keep the top copper under the module covered by solder mask (no vias, and no exposed pads except the four SWD holes): the XIAO has pads on its underside (battery, NFC, SWD). Keep tracks away from the USB shell tabs too: x 51.35…52.25 and 59.95…60.85, y 8.9…10.7 and 13.1…14.9.
@@ -131,7 +131,7 @@ The USB-C connector sits 7.7 mm inside the board. A USB cable fits even with the
 ## Net classes and copper
 
 Net class patterns use wildcards: KiCad names local labels with a `/` prefix (`/12V_IN`), so exact names would not match.
-`BanditBLE.kicad_dru` holds custom DRC rules: 0.15 mm between the pads of the MSOP-10 (U3), and J2/J5 allowed to overlap the courtyards next to them (XIAO, R40/R41).
+`BanditBLE.kicad_dru` holds custom DRC rules: 0.15 mm between the pads of the MSOP-10 (U3), and J4/J3 allowed to overlap the courtyards next to them (XIAO, R40/R41).
 
 
 | Net class | Nets | Track | Clearance |
