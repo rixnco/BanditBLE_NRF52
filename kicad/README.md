@@ -28,7 +28,7 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | Speed input (R20, D20, C20, R21 DNP) | top | inside the MPU area, middle (y ≈ 15) |
 | J5 MPU6050 I²C header, 5 pins | top | x = 43.9, right of the MPU area |
 | XIAO nRF52840 (U1) | top | right end, vertical: antenna at the bottom edge, USB-C pointing up, 7.7 mm inside the outline |
-| USB access area | both | x 49.6…62.6, y 0…7.7: kept free of parts and tracks, so a notch can be cut there |
+| USB access area | both | x 49.6…62.6, y 0…7.7: kept free of parts and tracks for the USB plug |
 | J2 UART header, 3 pins | top | right edge, x = 68.3 |
 | C5/C6 3V3 decoupling | top | right edge, next to the XIAO 3V3 and GND pins |
 | `XIAO_ANTENNA` keepout | both | x 50.1…62.1, y 25.95…30: no pour, tracks or vias under the XIAO antenna |
@@ -107,7 +107,7 @@ Keep fast signals (I²C at 400 kHz) on D4/D5: Nordic recommends low-frequency si
 
 If you solder it flat, keep the top copper under the module covered by solder mask (no vias or exposed pads): the XIAO has pads on its underside (battery, NFC, SWD).
 
-The USB-C connector sits 7.7 mm inside the board. With the module soldered flat, a USB plug may hit the PCB: cut a notch (13 × 7.7 mm) in the USB access area, use headers, or program the XIAO before soldering it. **Not decided yet: the outline has no notch.**
+The USB-C connector sits 7.7 mm inside the board. A USB cable fits even with the module soldered flat, so the outline has no notch. Keep the USB access area free of parts.
 
 ## Net classes and copper
 
@@ -129,8 +129,7 @@ Passive references (R, C, D, Q, F) are on the fab layer to keep the silkscreen c
 
 1. After any change: press **B** to fill the zones, then run ERC and DRC.
 2. Check the XIAO footprint, the R-78E and the MPU hole positions against your modules (print 1:1).
-3. Decide how to reach the USB-C connector (see XIAO mounting).
-4. Generate the fabrication files (Gerber, drill).
+3. Generate the fabrication files (Gerber, drill).
 
 ## Regenerating
 
