@@ -21,7 +21,7 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | 12 V input protection (F1, D1, D2) | top | top-left corner, stacked F1, D1, D2 (y = 2.5 / 5.5 / 9.75) |
 | MAX9924 (U3) + its 0805 parts | top | lower left, facing J1 VR+ / VR− |
 | R-78E 5 V regulator (U2) + C1–C4 | top | upper edge, x ≈ 11.5…23.5 (tall part, kept outside the MPU area) |
-| SW1 push button, SMD 6 × 3.5 mm, 2 pads (C&K PTS636, 2.5 mm high) | top | upper edge, x ≈ 35.4, right next to D3, just outside the MPU area |
+| SW1 push button, SMD 4 × 3 mm, 2 pads (XUNPU TS-1088-AR02016, 2.0 mm high) | top | upper edge, x ≈ 35.4, right next to D3, just outside the MPU area |
 | D3 (5 V to the XIAO) | top | upper edge, x ≈ 27, right of U2 |
 | J2 LED female header, 2 pins | top | x = 24, top-down, centred on the board height (pins at y = 13.73 / 16.27) |
 | MPU6050 area 16 × 21 mm (H1) | top | x 26…42, y 4.5…25.5. Holes Ø 2.0 mm in its right corners: (39.46, 7.04) and (39.46, 22.96) |
