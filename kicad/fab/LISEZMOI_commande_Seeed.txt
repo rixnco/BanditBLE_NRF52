@@ -1,0 +1,28 @@
+BanditBLE rev A - commande du PCB nu chez Seeed Fusion
+Source : kicad/BanditBLE.kicad_pcb, commit 19ef1f0. Fichiers générés le 27/12/2026 (KiCad 10.0.8).
+
+Fichier à envoyer : BanditBLE_revA_Seeed.zip
+
+  .GTL / .GBL  cuivre dessus / dessous
+  .GTS / .GBS  vernis épargne dessus / dessous
+  .GTO / .GBO  sérigraphie dessus / dessous
+  .GTP         pâte à braser dessus (utile seulement pour un pochoir)
+  .GKO         contour de la carte
+  .TXT         perçages Excellon, métallisés et non métallisés réunis
+
+Options à choisir
+  Matière               FR-4
+  Couches               2
+  Dimensions            70 x 30 mm
+  Epaisseur             1,6 mm (impératif : JST B3B-ZR-3.4 et B5B-ZR-3.4)
+  Cuivre                1 oz
+  Piste / espacement    6/6 mil
+  Perçage minimal       0,3 mm
+  Pont de vernis        0,1 mm (impératif : 0,2 mm entre les pattes de U3)
+  Couleur               vert (blanc pour la sérigraphie)
+  Finition              HASL sans plomb, ou ENIG pour des pastilles plus planes
+  Demi-trous, impédance non
+  Panneau               non, 1 carte par fichier
+  Assemblage (PCBA)     non
+
+Trous de 2,0 mm (6) : non métallisés.
