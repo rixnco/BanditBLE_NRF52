@@ -2,3 +2,9 @@
 (rule "MSOP-10 fine pitch (U3)"
   (condition "A.Parent == 'U3' && B.Parent == 'U3'")
   (constraint clearance (min 0.15mm)))
+(rule "J2 housing next to the XIAO lands"
+  (condition "(A.Reference == 'U1' && B.Reference == 'J2') || (A.Reference == 'J2' && B.Reference == 'U1')")
+  (constraint courtyard_clearance (min -0.6mm)))
+(rule "J5 housing next to the XIAO lands and R40/R41"
+  (condition "A.Reference == 'J5' || B.Reference == 'J5'")
+  (constraint courtyard_clearance (min -0.6mm)))

@@ -27,10 +27,10 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | LED driver (Q1, R51, R52) | top | inside the MPU area, lower part (y ≈ 22.5). R50 is above J6 |
 | I²C pull-ups (R40/R41, DNP) | top | x ≈ 40, left of J5 |
 | Speed input (R20, D20, C20, R21 DNP) | top | inside the MPU area, middle (y ≈ 15) |
-| J5 MPU6050 I²C header, 5 pins | top | x = 43.9, right of the MPU area |
+| J5 MPU6050 I²C connector, JST ZH 1.5 mm, 5 pins (B5B-ZR, vertical) | top | x = 44.44, between the MPU area and the XIAO, pin 1 (3V3) at the top |
 | XIAO nRF52840 (U1) | top | right end, vertical: antenna at the bottom edge, USB-C pointing up, 7.7 mm inside the outline |
 | USB access area | both | x 49.6…62.6, y 0…7.7: kept free of parts and tracks for the USB plug |
-| J2 UART header, 3 pins | top | right edge, x = 68.3 |
+| J2 UART connector, JST ZH 1.5 mm, 3 pins (B3B-ZR, vertical) | top | right edge, x = 67.75, pin 1 (GND) at the bottom. The housing is flush with the board edge |
 | C5/C6 3V3 decoupling | top | right edge, next to the XIAO 3V3 and GND pins |
 | `XIAO_ANTENNA` keepout | both | x 50.1…62.1, y 25.95…30: no pour, tracks or vias under the XIAO antenna |
 | Gear divider (R30, R31, D30, C30) | top | inside the MPU area, upper part (y ≈ 8.75) |
@@ -105,7 +105,7 @@ Keep fast signals (I²C at 400 kHz) on D4/D5: Nordic recommends low-frequency si
 ## XIAO mounting
 
 `Seeed_XIAO_THT` is a hybrid footprint for the 21 × 17.8 mm module (2 × 7 pins, 2.54 mm pitch, rows at ±7.62 mm):
-- **Soldered directly**: each pin has an SMD land 3.0 × 1.6 mm extending 1 mm outward (Seeed land pattern). The castellated half-holes on the module edges sit on these lands.
+- **Soldered directly**: each pin has an SMD land 3.0 × 1.6 mm extending 1 mm outward (Seeed land pattern). The castellated half-holes on the module edges sit on these lands. The J2 and J5 housings are only 0.2 mm from the lands next to them: **solder the XIAO before J2 and J5**.
 - **Plugged in on headers**: the same pins also have a THT pad (Ø 1.7 mm, drill 1.0 mm) for 2.54 mm headers.
 
 If you solder it flat, keep the top copper under the module covered by solder mask (no vias or exposed pads): the XIAO has pads on its underside (battery, NFC, SWD).
@@ -115,7 +115,7 @@ The USB-C connector sits 7.7 mm inside the board. A USB cable fits even with the
 ## Net classes and copper
 
 Net class patterns use wildcards: KiCad names local labels with a `/` prefix (`/12V_IN`), so exact names would not match.
-`BanditBLE.kicad_dru` holds a custom DRC rule allowing 0.15 mm between the pads of the MSOP-10 (U3).
+`BanditBLE.kicad_dru` holds custom DRC rules: 0.15 mm between the pads of the MSOP-10 (U3), and J2/J5 allowed to overlap the courtyards next to them (XIAO, R40/R41).
 
 
 | Net class | Nets | Track | Clearance |
