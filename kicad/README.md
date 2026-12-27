@@ -17,23 +17,26 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | Item | Side | Position |
 |---|---|---|
 | J1 harness header, 6 × 2.54 mm | top | left edge, x = 1.9, pins 1→6 top to bottom |
-| 12 V input protection (F1, D1, D2) | top | F1 next to J1 pin 1, D1 just below F1, D2 below U2 |
-| MAX9924 (U3) + its 0805 parts | top | lower left, below the 12 V parts, facing J1 VR+ / VR− |
-| R-78E 5 V regulator (U2) + C1–C4 | top | top-left, close to J1 pin 1 (tall part, kept outside the MPU area) |
-| D3 (5 V to the XIAO) | top | lower edge, x ≈ 20 |
-| J6 LED female header, 2 pins | top | x = 24, top-down, centred (pins at y = 13.73 / 16.27) |
+| 12 V input protection (F1, D1, D2) | top | top-left corner, stacked F1, D1, D2 (y = 2.5 / 5.5 / 9.75) |
+| MAX9924 (U3) + its 0805 parts | top | lower left, facing J1 VR+ / VR− |
+| R-78E 5 V regulator (U2) + C1–C4 | top | upper edge, x ≈ 11.5…23.5 (tall part, kept outside the MPU area) |
+| D3 (5 V to the XIAO) | top | upper edge, x ≈ 33.5 |
+| J6 LED female header, 2 pins | top | x = 24, top-down, centred (pins at y = 15.0 / 17.54) |
 | MPU6050 area 16 × 21 mm (H1) | top | x 26…42, y 4.5…25.5. Holes Ø 2.0 mm in its right corners: (39.46, 7.04) and (39.46, 22.96) |
-| LED driver (Q1, R50–R52), I²C pull-ups (R40/R41, DNP) | top | inside the MPU area, upper half (low SMD parts) |
-| Speed input (R20, D20, C20, R21 DNP) | top | inside the MPU area, lower half |
+| LED driver (Q1, R51, R52) | top | inside the MPU area, lower part (y ≈ 22.5). R50 is above J6 |
+| I²C pull-ups (R40/R41, DNP) | top | x ≈ 40, left of J5 |
+| Speed input (R20, D20, C20, R21 DNP) | top | inside the MPU area, middle (y ≈ 15) |
 | J5 MPU6050 I²C header, 5 pins | top | x = 43.9, right of the MPU area |
-| XIAO nRF52840 (U1) | top | right end, left-right, USB-C on the right edge, inside the outline |
-| C5/C6 3V3 decoupling | top | below the XIAO, right under its 3V3 and GND pins |
-| `XIAO_ANTENNA` keepout | both | x 45.3…51.5, y 9…21: no pour, tracks or vias under the XIAO antenna |
-| Gear divider (R30, R31, D30, C30) | top | MPU area, column between the two spacers (x ≈ 37…41) |
-| TP1–TP4 test pads (Ø 1.5 mm) | **bottom** | row at y = 25.4, x = 6…15, 3 mm apart |
+| XIAO nRF52840 (U1) | top | right end, vertical: antenna at the bottom edge, USB-C pointing up, 7.7 mm inside the outline |
+| USB access area | both | x 49.6…62.6, y 0…7.7: kept free of parts and tracks, so a notch can be cut there |
+| J2 UART header, 3 pins | top | right edge, x = 68.3 |
+| C5/C6 3V3 decoupling | top | right edge, next to the XIAO 3V3 and GND pins |
+| `XIAO_ANTENNA` keepout | both | x 50.1…62.1, y 25.95…30: no pour, tracks or vias under the XIAO antenna |
+| Gear divider (R30, R31, D30, C30) | top | inside the MPU area, upper part (y ≈ 8.75) |
+| TP1–TP4 test pads (Ø 1.5 mm) | **bottom** | TP1 (8.75, 16.5), TP2 (8.75, 23.5), TP3 (17.5, 24.25), TP4 (13, 27) |
 | Main board holes H2–H5, Ø 2.0 mm | — | corners, 2 mm from the edges |
 
-Bottom side rule: no component closer than 3 mm to the top and bottom edges (all bottom courtyards within y 3…27).
+Bottom side rule: no component closer than 3 mm to the top and bottom edges (all bottom courtyards within y 3…27). The flat test pad TP4 is the only exception.
 
 The MPU board sits 5 mm above the main board on spacers and has no parts underneath, so low SMD parts (< ~4 mm) are allowed in its area. Only the spacers (Ø 5 mm, top) and screw heads (Ø 4.4 mm, bottom) are kept clear.
 
@@ -43,42 +46,58 @@ The MPU board sits 5 mm above the main board on spacers and has no parts underne
 |---|---|
 | 1 | +12 V after contact |
 | 2 | GND |
-| 3 | VR+ (ECU pin 14, CKP+ B/Y) |
-| 4 | VR− (ECU pin 31, CKP− B/R) |
-| 5 | GEAR, 0–5 V |
-| 6 | SPEED (optional) |
+| 3 | GEAR, 0–5 V |
+| 4 | SPEED (optional) |
+| 5 | VR+ (ECU pin 14, CKP+ B/Y) |
+| 6 | VR− (ECU pin 31, CKP− B/R) |
+
+The pin names are printed on the bottom side.
+
+## UART connector J2
+
+| Pin | Signal |
+|---|---|
+| 1 | GND |
+| 2 | RX (XIAO input, D8) |
+| 3 | TX (XIAO output, D7) |
+
+3.3 V levels. The firmware does not use it yet: call `Serial1.setPins(8, 7)` before `Serial1.begin()`, because the default UART pins are used by other signals.
 
 ## Test pads (bottom side)
 
-`TP1 IN+  TP2 IN−  TP3 OUT (MAX9924 COUT)  TP4 GND`, left to right as seen from the top. The silkscreen shows the signal names.
-VR+ and VR− are measured on J1 pins 3 and 4.
+`TP1 IN+  TP2 IN−  TP3 OUT (MAX9924 COUT)  TP4 GND`. The silkscreen shows the signal names.
+VR+ and VR− are measured on J1 pins 5 and 6.
 
 ## Blocks
 
 - **Power**: J1-1 12 V (net 12V_IN) → F1 1206L050/24WR polyfuse (12V_F) → D1 SS34 (reverse polarity) → D2 SMBJ16CA TVS → U2 RECOM R-78E5.0-0.5 → +5 V (MAX9924, LED) → D3 SS14 → XIAO 5V pin.
   D3 stops USB VBUS from back-feeding the regulator. On USB alone, the MAX9924 and the LED are unpowered. The R-78E accepts 7–28 V input.
-- **Crank (VR)**: J1-3/4 → 10k/10k + 1 nF → MAX9924 Mode A2 (datasheet fig. 3: ZERO_EN = INT_THRS = BIAS = GND, internal 2.5 V reference). VCC bypass: C14 10 nF (closest), C13 100 nF, C15 1 µF. All resistors 0805.
+- **Crank (VR)**: J1-5/6 → 10k/10k + 1 nF → MAX9924 Mode A2 (datasheet fig. 3: ZERO_EN = INT_THRS = BIAS = GND, internal 2.5 V reference). VCC bypass: C14 10 nF (closest), C13 100 nF, C15 1 µF. All resistors 0805.
   COUT is open-drain, pulled up to **3V3** (R14), so the nRF52 never sees 5 V. Input impedance is high (10k + 100k internal), so tapping the CKP in parallel with the ECU is fine.
-- **Speed (optional)**: J1-6 → R20 100k → D8, with a BAT54S clamp (D20) to 3V3/GND and C20 1 nF to GND.
+- **Speed (optional)**: J1-4 → R20 100k → D1, with a BAT54S clamp (D20) to 3V3/GND and C20 1 nF to GND.
   High-impedance input: it draws only ~90 µA from the bike's speed line at 12 V, so it does not disturb the speedometer. 5 V or 12 V pulses are clamped to the 3V3 rail. τ = 0.1 ms, much shorter than the ~2 ms between pulses at 50 km/h. The signal is **not inverted**.
   R21 10k (pull-up from SPEED_IN to 3V3) is **DNP**: fit it only if the speed sensor is open-collector with no pull-up on the bike side.
   (The TLP291 opto was removed: with a common ground it gave no isolation and loaded the sensor line with 8–23 mA.)
-- **Gear (0–5 V)**: J1-5 → fixed divider R30 68k / R31 100k (1 %) → A2. Ratio 0.595: 5 V gives 2.98 V, and 5.5 V (ECU sensor supply at +10 %) gives 3.27 V.
-  It loads the ECU signal with only ~30 µA. The BAT54S clamps A2 to 3V3/GND, and C30 100 nF gives the ADC a low-impedance source (Thevenin ~40k, τ ≈ 4 ms).
+- **Gear (0–5 V)**: J1-3 → fixed divider R30 68k / R31 100k (1 %) → A0. Ratio 0.595: 5 V gives 2.98 V, and 5.5 V (ECU sensor supply at +10 %) gives 3.27 V.
+  It loads the ECU signal with only ~30 µA. The BAT54S clamps A0 to 3V3/GND, and C30 100 nF gives the ADC a low-impedance source (Thevenin ~40k, τ ≈ 4 ms).
   **Recalibrate `DEFAULT_GEAR1..6`** (ADC value = 0.595 × input voltage).
-- **Connection-state LED**: J6 female header, pin 1 anode (top), pin 2 cathode. Driven by D6 through a 2N7002 on the low side (R51 100 Ω gate, R52 100k pull-down), powered from +5 V through R50 220 Ω (~13 mA for a red 3 mm LED).
+- **Connection-state LED**: J6 female header, pin 1 anode (top), pin 2 cathode. Driven by D2 through a 2N7002 on the low side (R51 100 Ω gate, R52 100k pull-down), powered from +5 V through R50 220 Ω (~13 mA for a red 3 mm LED).
 - **IMU**: J5 `3V3 GND SDA SCL INT`. R40/R41 4.7k I²C pull-ups are DNP because GY-521 boards already have them.
 
 ## Pin map (matches `src/config.h`)
 
 | XIAO pin | nRF pin | Net | `src/config.h` |
 |---|---|---|---|
-| D0 | P0.02 | CRANK | `CRANKSHAFT_INT_PIN 0` |
-| D2/A2 | P0.28 | GEAR | `GEAR_PIN PIN_A2` (unchanged) |
-| D4 / D5 | P0.04 / P0.05 | SDA / SCL | `IMU_I2C_SDA 4`, `IMU_I2C_SCL 5` (unchanged) |
-| D6 | P1.11 | LED_CTRL | `CONN_LED_PIN 6`, `CONN_LED_ON HIGH` (the MOSFET is active-high) |
-| D7 | P1.12 | MPU_INT | `IMU_INT_PIN 7` (declared, not used yet) |
-| D8 | P1.13 | WHEEL / SPEED | `WHEEL_INT_PIN 8`, **no internal pull-up** (it would defeat R20) |
+| D0/A0 | P0.02 | GEAR | `GEAR_PIN PIN_A0` |
+| D1 | P0.03 | SPEED | `WHEEL_INT_PIN 1`, **no internal pull-up** (it would defeat R20) |
+| D2 | P0.28 | LED_CTRL | `CONN_LED_PIN 2`, `CONN_LED_ON HIGH` (the MOSFET is active-high) |
+| D3 | P0.29 | MPU_INT | `IMU_INT_PIN 3` (declared, not used yet) |
+| D4 / D5 | P0.04 / P0.05 | SDA / SCL | `IMU_I2C_SDA 4`, `IMU_I2C_SCL 5` |
+| D6 | P1.11 | CRANK | `CRANKSHAFT_INT_PIN 6` |
+| D7 / D8 | P1.12 / P1.13 | UART_TX / UART_RX | not used yet |
+| D9 / D10 | P1.14 / P1.15 | free | |
+
+Keep fast signals (I²C at 400 kHz) on D4/D5: Nordic recommends low-frequency signals only (up to 10 kHz) on the other pins, to protect the radio sensitivity.
 
 ## XIAO mounting
 
@@ -87,6 +106,8 @@ VR+ and VR− are measured on J1 pins 3 and 4.
 - **Plugged in on headers**: the same pins also have a THT pad (Ø 1.7 mm, drill 1.0 mm) for 2.54 mm headers.
 
 If you solder it flat, keep the top copper under the module covered by solder mask (no vias or exposed pads): the XIAO has pads on its underside (battery, NFC, SWD).
+
+The USB-C connector sits 7.7 mm inside the board. With the module soldered flat, a USB plug may hit the PCB: cut a notch (13 × 7.7 mm) in the USB access area, use headers, or program the XIAO before soldering it. **Not decided yet: the outline has no notch.**
 
 ## Net classes and copper
 
@@ -108,7 +129,8 @@ Passive references (R, C, D, Q, F) are on the fab layer to keep the silkscreen c
 
 1. After any change: press **B** to fill the zones, then run ERC and DRC.
 2. Check the XIAO footprint, the R-78E and the MPU hole positions against your modules (print 1:1).
-3. Generate the fabrication files (Gerber, drill).
+3. Decide how to reach the USB-C connector (see XIAO mounting).
+4. Generate the fabrication files (Gerber, drill).
 
 ## Regenerating
 

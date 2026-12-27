@@ -6,10 +6,10 @@ dimension: 30x70mm
 on the left side: 6 pins header connector (2.54mm)
 - 12V (after contact)
 - GND
-- VR+
-- VR-
 - GEAR
 - SPEED (optional)
+- VR+
+- VR-
 
 
 The GEAR  signal should be connected to an analog input of the XIAO thru a divider bridge. (signal is 0-5V)
@@ -20,8 +20,9 @@ a reserved area of 21x16mm (for an optional MPU6050 board). orientation top-down
 - expose a 5 pins header to connect a I2C from the XIAO to the MPU board. VCC,GND,SDA,SCL,INT
 
 
-a reserved area for the xia board on the right side. orientation left-right. USB connector on the right. Does not extend outside the main board.
+a reserved area for the xia board on the right side. orientation vertical: antenna on the bottom edge of the main board (no copper under it), USB connector pointing up. Does not extend outside the main board.
 - The XIA could be either soldered or pluged-in using headers
+- expose a 3 pins UART header on the right edge: GND, RX, TX
 
 The MAX9924 should be placed as close to the input header connector. test pads on the bottom side for IN+, IN-, COUT and GND (VR+ and VR- are measured on the header connector). MAX9924 in Mode A2
 use SMD0805 resistor for the MAX9924 schema
