@@ -20,7 +20,8 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | 12 V input protection (F1, D1, D2) | top | top-left corner, stacked F1, D1, D2 (y = 2.5 / 5.5 / 9.75) |
 | MAX9924 (U3) + its 0805 parts | top | lower left, facing J1 VR+ / VR− |
 | R-78E 5 V regulator (U2) + C1–C4 | top | upper edge, x ≈ 11.5…23.5 (tall part, kept outside the MPU area) |
-| D3 (5 V to the XIAO) | top | upper edge, x ≈ 33.5 |
+| SW1 push button, SMD 6 × 3.5 mm, 2 pads (C&K PTS636, 2.5 mm high) | top | upper edge, x ≈ 35.4, right next to D3, just outside the MPU area |
+| D3 (5 V to the XIAO) | top | upper edge, x ≈ 27, right of U2 |
 | J6 LED female header, 2 pins | top | x = 24, top-down, centred (pins at y = 15.0 / 17.54) |
 | MPU6050 area 16 × 21 mm (H1) | top | x 26…42, y 4.5…25.5. Holes Ø 2.0 mm in its right corners: (39.46, 7.04) and (39.46, 22.96) |
 | LED driver (Q1, R51, R52) | top | inside the MPU area, lower part (y ≈ 22.5). R50 is above J6 |
@@ -82,6 +83,7 @@ VR+ and VR− are measured on J1 pins 5 and 6.
   It loads the ECU signal with only ~30 µA. The BAT54S clamps A0 to 3V3/GND, and C30 100 nF gives the ADC a low-impedance source (Thevenin ~40k, τ ≈ 4 ms).
   **Recalibrate `DEFAULT_GEAR1..6`** (ADC value = 0.595 × input voltage).
 - **Connection-state LED**: J6 female header, pin 1 anode (top), pin 2 cathode. Driven by D2 through a 2N7002 on the low side (R51 100 Ω gate, R52 100k pull-down), powered from +5 V through R50 220 Ω (~13 mA for a red 3 mm LED).
+- **Button**: SW1 connects D10 to GND when pressed. It has no external pull-up: the firmware must use `INPUT_PULLUP` and debounce it.
 - **IMU**: J5 `3V3 GND SDA SCL INT`. R40/R41 4.7k I²C pull-ups are DNP because GY-521 boards already have them.
 
 ## Pin map (matches `src/config.h`)
@@ -95,7 +97,8 @@ VR+ and VR− are measured on J1 pins 5 and 6.
 | D4 / D5 | P0.04 / P0.05 | SDA / SCL | `IMU_I2C_SDA 4`, `IMU_I2C_SCL 5` |
 | D6 | P1.11 | CRANK | `CRANKSHAFT_INT_PIN 6` |
 | D7 / D8 | P1.12 / P1.13 | UART_TX / UART_RX | not used yet |
-| D9 / D10 | P1.14 / P1.15 | free | |
+| D9 | P1.14 | free | |
+| D10 | P1.15 | BTN | `BUTTON_PIN 10` (declared, not used yet), `INPUT_PULLUP`, pressed = LOW |
 
 Keep fast signals (I²C at 400 kHz) on D4/D5: Nordic recommends low-frequency signals only (up to 10 kHz) on the other pins, to protect the radio sensitivity.
 

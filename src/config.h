@@ -13,6 +13,9 @@
 #define CONN_LED_ON   HIGH
 #define CONN_LED_OFF  LOW
 
+// Push button SW1, wired to GND: use INPUT_PULLUP, pressed = LOW (not used by the firmware yet)
+#define BUTTON_PIN    10            // D10 (P1.15)
+
 
 
 

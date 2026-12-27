@@ -3166,6 +3166,170 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Switch:SW_Push"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 1.27 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "SW_Push"
+				(at 0 -1.524 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Push button switch, generic, two pins"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "switch normally-open pushbutton push-button"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SW_Push_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.27) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Transistor_FET:2N7002"
 			(pin_names
 				(hide yes)
@@ -4138,7 +4302,7 @@
 		)
 		(uuid "120e07f0-68aa-44a2-99b3-03385f534886")
 	)
-	(text "Pin map (Arduino numbering), matches src/config.h:\nD0 (P0.02)  GEAR      gear divider      GEAR_PIN PIN_A0\nD1 (P0.03)  SPEED     speed input       WHEEL_INT_PIN 1\nD2 (P0.28)  LED_CTRL  connection LED    CONN_LED_PIN 2, active high\nD3 (P0.29)  MPU_INT   MPU6050 INT       IMU_INT_PIN 3\nD4/D5       SDA/SCL   MPU6050           IMU_I2C_SDA 4 / IMU_I2C_SCL 5\nD6 (P1.11)  CRANK     MAX9924 COUT      CRANKSHAFT_INT_PIN 6\nD7/D8       UART_TX / UART_RX (J2)\nD3 Schottky prevents back-feeding USB VBUS. On USB only, MAX9924 and LED are unpowered."
+	(text "Pin map (Arduino numbering), matches src/config.h:\nD0 (P0.02)  GEAR      gear divider      GEAR_PIN PIN_A0\nD1 (P0.03)  SPEED     speed input       WHEEL_INT_PIN 1\nD2 (P0.28)  LED_CTRL  connection LED    CONN_LED_PIN 2, active high\nD3 (P0.29)  MPU_INT   MPU6050 INT       IMU_INT_PIN 3\nD4/D5       SDA/SCL   MPU6050           IMU_I2C_SDA 4 / IMU_I2C_SCL 5\nD6 (P1.11)  CRANK     MAX9924 COUT      CRANKSHAFT_INT_PIN 6\nD7/D8       UART_TX / UART_RX (J2)\nD10 (P1.15) BTN       button SW1        BUTTON_PIN 10, internal pull-up, pressed = LOW\nD3 Schottky prevents back-feeding USB VBUS. On USB only, MAX9924 and LED are unpowered."
 		(exclude_from_sim no)
 		(at 231.14 101.6 0)
 		(effects
@@ -4160,7 +4324,7 @@
 		)
 		(uuid "1be634b3-2919-4539-a8ff-07e1d6f7d685")
 	)
-	(text "1 +12V (after contact)   2 GND   3 VR+   4 VR-\n5 GEAR (0-5 V)   6 SPEED (optional)"
+	(text "1 +12V (after contact)   2 GND   3 GEAR (0-5 V)\n4 SPEED (optional)   5 VR+   6 VR-"
 		(exclude_from_sim no)
 		(at 55.88 91.44 0)
 		(effects
@@ -4171,7 +4335,7 @@
 		)
 		(uuid "2a269e85-cd6f-484d-b2a3-abded09647b3")
 	)
-	(text "GEAR  0-5 V -> fixed divider R30 68k / R31 100k -> A2 (5 V -> 2.98 V, 5.5 V -> 3.27 V)"
+	(text "GEAR  0-5 V -> fixed divider R30 68k / R31 100k -> A0 (5 V -> 2.98 V, 5.5 V -> 3.27 V)"
 		(exclude_from_sim no)
 		(at 25.4 213.36 0)
 		(effects
@@ -4259,7 +4423,7 @@
 		)
 		(uuid "915ff145-7518-468b-a756-fffdc371e6cb")
 	)
-	(text "~90 uA from the sensor line at 12 V: does not load the bike's speed signal. Clamp limits D8 to 3V3, tau = 0.1 ms.\nR21 DNP: fit (10k to 3V3) only if the speed sensor is open-collector with no pull-up on the bike side. Signal not inverted."
+	(text "~90 uA from the sensor line at 12 V: does not load the bike's speed signal. Clamp limits D1 to 3V3, tau = 0.1 ms.\nR21 DNP: fit (10k to 3V3) only if the speed sensor is open-collector with no pull-up on the bike side. Signal not inverted."
 		(exclude_from_sim no)
 		(at 231.14 187.96 0)
 		(effects
@@ -4281,7 +4445,7 @@
 		)
 		(uuid "d9c5d8e5-5f8c-413c-bbbd-e7e5afde76ca")
 	)
-	(text "SPEED (optional)  -> R20 100k + BAT54S clamp + 1 nF -> D8 (high impedance, no opto)"
+	(text "SPEED (optional)  -> R20 100k + BAT54S clamp + 1 nF -> D1 (high impedance, no opto)"
 		(exclude_from_sim no)
 		(at 231.14 127 0)
 		(effects
@@ -4312,10 +4476,6 @@
 		(uuid "2603e969-fed3-48d5-b536-648c0d90fe21")
 	)
 	(no_connect
-		(at 302.26 66.04)
-		(uuid "92f0daa8-f49a-4719-92ff-893eb8cd4349")
-	)
-	(no_connect
 		(at 149.86 162.56)
 		(uuid "f3eb6b1a-98d9-422c-b7de-dc58ee5f1114")
 	)
@@ -4324,6 +4484,36 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3cdca496-e777-46b7-ab0b-6e463889ce81")
+	)
+	(wire
+		(pts
+			(xy 302.26 66.04) (xy 304.8 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c951591-abc4-4625-91e2-53f17f0032d9")
+	)
+	(wire
+		(pts
+			(xy 317.5 71.12) (xy 317.5 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12fc684a-4324-4147-a7b1-c94e3f6f227f")
+	)
+	(wire
+		(pts
+			(xy 327.66 71.12) (xy 330.2 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "183148c7-8327-4c87-a433-fefe366b608c")
 	)
 	(wire
 		(pts
@@ -5425,6 +5615,26 @@
 		)
 		(uuid "ffa4e3c8-ae4e-4f86-952b-8da916e035ed")
 	)
+	(label "BTN"
+		(at 304.8 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7a323a5a-9f69-477a-9999-b83d81c68308")
+	)
+	(label "BTN"
+		(at 330.2 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "79b5efcd-afc9-40ab-9ca5-19ea2951022f")
+	)
 	(label "GEAR"
 		(at 127 227.33 90)
 		(effects
@@ -5994,6 +6204,162 @@
 			(justify right bottom)
 		)
 		(uuid "fc11ca7c-bbf7-45cf-9073-819b461d124a")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 322.58 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ddc53ed-33df-452d-a3c2-a737407090a3")
+		(property "Reference" "SW1"
+			(at 322.58 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BUTTON"
+			(at 322.58 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Tactile_SPST_NO_Straight_CK_PTS636Sx25SMTRLFS"
+			(at 322.58 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 322.58 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "06b06cca-ee26-46ec-90d9-4ab7916ba60d")
+		)
+		(pin "2"
+			(uuid "6cd19827-709b-4168-9fd1-ad54cfd90592")
+		)
+		(instances
+			(project "BanditBLE"
+				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 317.5 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "94679349-0b67-41eb-85dd-0f97e8f39dbf")
+		(property "Reference" "#PWR054"
+			(at 317.5 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 317.5 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 317.5 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 317.5 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 317.5 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bc2bbb82-7b7f-471d-97e0-b630e98752e5")
+		)
+		(instances
+			(project "BanditBLE"
+				(path "/e24f773c-8656-40af-b5b2-6be7a181ad28"
+					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:D_TVS")
