@@ -1,53 +1,55 @@
 # BanditBLE Hardware Testing Log
 
+Template for the **BanditBLE revA board**. The procedures are explained in `HARDWARE_SETUP.md`.
+Values marked *(calculated)* come from the schematic or the firmware, not from a measurement.
+
 **Date**: _______________  
 **Tester**: _______________  
 **Motorcycle**: Suzuki GSF650 / _______________  
-**Location**: _______________
+**Location**: _______________  
+**Board number**: _______________  
+**Firmware commit**: _______________
 
 ---
 
 ## Pre-Assembly Checklist
 
-- [ ] All parts received and verified against BOM
-- [ ] Breadboard inspected (no bent holes, dust)
-- [ ] nRF52840 tested with USB (bootloader works)
+- [ ] All parts received and verified against the BOM (`HARDWARE_SETUP.md`)
+- [ ] Bare board inspected (no scratches, shorts or broken tracks)
+- [ ] XIAO nRF52840 Sense tested with USB (bootloader works)
 - [ ] Multimeter battery fresh and working
 - [ ] Motorcycle battery healthy (test with multimeter)
 
 ---
 
-## PHASE 1: Component Verification (Motorcycle Key OFF, Battery Disconnected)
+## PHASE 1: Board Verification (Not Connected to the Motorcycle, No USB)
 
 ### Visual Inspection
 
 ```
-TLP291 Opto-coupler
-  └─ Orientation correct (notch visible): ☐ YES ☐ NO
-  └─ No bent pins: ☐ YES ☐ NO
-  └─ Pins 1-8 clearly visible: ☐ YES ☐ NO
+Assembly
+  └─ U3 (MAX9924) orientation correct, no bridges: ☐ YES ☐ NO
+  └─ D1, D3 orientation correct (stripe = cathode): ☐ YES ☐ NO
+  └─ D20, D30, Q1 seated correctly: ☐ YES ☐ NO
+  └─ R21, R40, R41 not fitted: ☐ YES ☐ NO
 
-Resistors (R 100Ω, R 10kΩ x2)
-  └─ Color bands readable: ☐ YES ☐ NO
-  └─ Correct positions on breadboard: ☐ YES ☐ NO
-  
-Capacitors (C 100nF, C 10µF)
-  └─ Polarity marked correctly: ☐ YES ☐ NO
-  └─ No visible damage/leakage: ☐ YES ☐ NO
-
-Diode 1N4148
-  └─ Black stripe visible: ☐ YES ☐ NO
-  └─ Correct orientation (stripe = cathode): ☐ YES ☐ NO
+XIAO
+  └─ Antenna at the bottom edge, USB pointing up: ☐ YES ☐ NO
+  └─ Mounting: ☐ Soldered flat ☐ On headers
 ```
 
-### Continuity Testing (Multimeter on Ω × 1 scale)
+### Resistance Testing (Multimeter)
 
 | Connection | Expected | Measured | Pass? |
 |---|---|---|---|
-| col 5 (LED+) to GND | ~100Ω | ______ Ω | ☐ |
-| col 7 (Photo C) to GND | ~10kΩ | ______ Ω | ☐ |
-| GPIO P0.05 to GND | ~10kΩ | ______ Ω | ☐ |
-| col 15 (ABS in) to GND | OL (open) | ______ | ☐ |
+| J1 pin 1 (+12V) to GND | No short | ______ | ☐ |
+| XIAO 5V pin to GND | No short | ______ | ☐ |
+| XIAO 3V3 pin to GND | No short | ______ | ☐ |
+| J1 pin 2 to TP4 (GND) | ~0Ω | ______ Ω | ☐ |
+| J1 pin 3 (GEAR) to XIAO pin 1 | 68kΩ | ______ Ω | ☐ |
+| J1 pin 4 (SPEED) to XIAO pin 2 | 100kΩ | ______ Ω | ☐ |
+| J1 pin 5 (VR+) to TP1 (IN+) | 10kΩ | ______ Ω | ☐ |
+| J1 pin 6 (VR-) to TP2 (IN-) | 10kΩ | ______ Ω | ☐ |
 
 **Result**: ☐ PASS ☐ FAIL
 
@@ -56,88 +58,115 @@ Diode 1N4148
 ## PHASE 2: Voltage Test (Motorcycle Key ON, Engine Stopped)
 
 **Time**: _______________  
-**Battery Voltage**: ______ V (should be 12.4-12.8V)
+**Battery Voltage**: ______ V
 
-### 3.3V Supply Check
-
-| Test Point | Expected | Measured | Pass? |
-|---|---|---|---|
-| nRF52 3.3V rail | 3.3V ±0.1V | ______ V | ☐ |
-| Breadboard 3.3V rail | 3.3V ±0.1V | ______ V | ☐ |
-| Breadboard GND | 0V ref | ______ V | ☐ |
-
-### Opto-Coupler Idle Voltage (ABS Not Moving)
-
-| Pin | Expected | Measured | Pass? |
-|---|---|---|---|
-| TLP291 pin 1 (Anode) | 2.5-3.0V | ______ V | ☐ |
-| TLP291 pin 7 (Collector) | ~3.3V (HIGH) | ______ V | ☐ |
-| GPIO P0.05 | ~3.3V (HIGH) | ______ V | ☐ |
-
-### ABS Signal Input (Motorcycle Parked)
+### Power Supply Check
 
 | Test Point | Expected | Measured | Pass? |
 |---|---|---|---|
-| col 15 (ABS in) | ~5.0V | ______ V | ☐ |
-| col 5 (LED+) thru R100 | ~4.8V | ______ V | ☐ |
-| TLP291 pin 1 (Anode) | ~3.5V | ______ V | ☐ |
+| J1 pin 1 | Battery voltage | ______ V | ☐ |
+| J1 pin 1, key OFF | 0V | ______ V | ☐ |
+| U2 output | 5V | ______ V | ☐ |
+| XIAO 5V pin | 5V minus the D3 drop | ______ V | ☐ |
+| XIAO 3V3 pin | 3.3V | ______ V | ☐ |
 
 ### Serial Monitor Check
 
 ```
-Connect USB to nRF52, open serial terminal (115200 baud)
+Connect USB to the XIAO, open a serial terminal (115200 baud)
 Copy output below:
 _________________________________________________
 _________________________________________________
 _________________________________________________
 
-Expected: RPM > 0 (from crankshaft)
-          Speed = 0 (wheel stationary)
-          Gear detected
-          
+Expected: ends with "#Bandit BLE...started"
+          "MPU6050 connection OK!" (if the module is fitted)
+
 Result: ☐ PASS ☐ FAIL
 ```
+
+### BLE and Connection LED
+
+| Check | Expected | Observed | Pass? |
+|---|---|---|---|
+| Phone scan | Device "BANDIT" found | ______ | ☐ |
+| J2 LED, phone connected | ON | ______ | ☐ |
+| J2 LED, phone disconnected | OFF | ______ | ☐ |
+
+### Gear Calibration
+
+ADC *(calculated)* = voltage on J1 pin 3 x 42.3. Read the raw ADC with `?*500`, stop with `?0`.
+
+| Position | J1 pin 3 | ADC (calculated) | ADC (`?*500`) |
+|---|---|---|---|
+| Gear 1 | ______ V | ______ | ______ |
+| Gear 2 | ______ V | ______ | ______ |
+| Gear 3 | ______ V | ______ | ______ |
+| Gear 4 | ______ V | ______ | ______ |
+| Gear 5 | ______ V | ______ | ______ |
+| Gear 6 | ______ V | ______ | ______ |
+| Neutral | ______ V | ______ | ______ |
+
+| Threshold | Between | Value set |
+|---|---|---|
+| `GEAR1` | 1 and 2 | ______ |
+| `GEAR2` | 2 and 3 | ______ |
+| `GEAR3` | 3 and 4 | ______ |
+| `GEAR4` | 4 and 5 | ______ |
+| `GEAR5` | 5 and 6 | ______ |
+| `GEAR6` | 6 and N | ______ |
+
+- [ ] Thresholds saved with `$<` and still correct after a power cycle
+- [ ] Every position reported correctly with `?500` (0 = neutral)
+
+### Accelerometer (if fitted)
+
+| Check | Expected | Observed | Pass? |
+|---|---|---|---|
+| Board at rest since power-on | X, Y, Z close to 0 on the BLE app | ______ | ☐ |
+| Board turned upside down | The vertical axis changes by ~2000 milli-g *(calculated)* | ______ | ☐ |
+
+**Result**: ☐ PASS ☐ FAIL
 
 ---
 
 ## PHASE 3: Dynamic Test (Engine Idling, Motorcycle Stationary)
 
 **Time**: _______________  
-**Engine Status**: Idling at ______ RPM (OEM cluster)  
+**Engine Status**: Idling at ______ RPM (OEM tachometer)  
 **Environmental**: Temperature ______°C, Humidity ______%
 
-### Crankshaft VRS Sensor (GPIO P0.02)
+### Crankshaft Signal (TP3 to TP4)
 
 | Measurement | Tool | Expected | Measured | Pass? |
 |---|---|---|---|---|
-| Frequency | Oscilloscope or freq counter | 300-500 Hz | ______ Hz | ☐ |
-| Voltage swing | Multimeter AC | 0-5V | 0-______ V | ☐ |
-| Signal quality | Visual | Clean square | ☐ Good ☐ Noisy | ☐ |
+| Frequency | Oscilloscope or freq counter | RPM x 22 / 60 *(calculated)* | ______ Hz | ☐ |
+| Voltage swing | Oscilloscope | 0-3.3V | 0-______ V | ☐ |
+| Signal quality | Oscilloscope | Clean square | ☐ Good ☐ Noisy | ☐ |
 
 ### Crankshaft RPM Output
 
+The firmware sends the engine speed divided by 10 (300 = 3000 rpm).
+
 | Parameter | Expected | Measured | Pass? |
 |---|---|---|---|
-| RPM readout (serial) | > 500 | ______ RPM | ☐ |
-| RPM on BLE app | > 500 | ______ RPM | ☐ |
-| Consistency | Stable ±50 RPM | Variance: ______ | ☐ |
+| RPM field (serial, `?500`) | OEM RPM / 10 | ______ | ☐ |
+| RPM on BLE app | OEM RPM | ______ RPM | ☐ |
+| Consistency | Stable at idle | Variance: ______ | ☐ |
 
-### ABS Sensor Input (Wheel Stopped)
+### Speed Input (Wheel Stopped, if Wired)
 
 | Measurement | Expected | Measured | Pass? |
 |---|---|---|---|
-| col 15 voltage | 5V DC (no pulses) | ______ V | ☐ |
-| GPIO P0.05 voltage | 3.3V DC (no pulses) | ______ V | ☐ |
-| Speed readout (serial) | 0 km/h | ______ km/h | ☐ |
+| J1 pin 4 voltage | To be measured | ______ V | - |
 | Speed on BLE app | 0 km/h | ______ km/h | ☐ |
 
-### Gear Detection
+### Motorcycle
 
-| Gear Position | Expected ADC | Measured | Pass? |
+| Check | Expected | Observed | Pass? |
 |---|---|---|---|
-| Neutral | > 234 | ______ | ☐ |
-| Gear 1 | < 102 | ______ | ☐ |
-| Gear 3 | 164-195 | ______ | ☐ |
+| Engine start and idle | Same as before | ______ | ☐ |
+| Dashboard warnings | None | ______ | ☐ |
 
 **Result**: ☐ PASS ☐ FAIL
 
@@ -163,42 +192,28 @@ Result: ☐ PASS ☐ FAIL
 | 2:00 | _____ | _____ | _____ | _____ | _____ | ☐ |
 
 **Average Delta**: ______ km/h  
-**% Error**: ______ % (should be < 5%)
+**% Error**: ______ %
 
-### ABS Sensor Frequency Check
+### Speed Sensor Calibration
 
-Using frequency counter or oscilloscope, measure ABS pulses at 50 km/h:
+`WHEEL_ABS_TEETH` (10 pulses per wheel turn) is an estimate. At a constant 50 km/h:
 
 ```
-Expected frequency = 50 km/h × 46 teeth / 2.15m = ~543 Hz
+Expected frequency = 50 / 3.6 / 2.15m x 10 = ~65 Hz (calculated)
 
 Measured frequency: ______ Hz
-Deviation: ______ Hz (Acceptable: ±50 Hz)
+Real speed (GPS):   ______ km/h
 
-Result: ☐ PASS ☐ FAIL
+Pulses per wheel turn = frequency x 2.15 x 3.6 / speed = ______
 ```
 
-### Brake Test (Emergency Braking Check)
+### Brakes, Speedometer and Warning Lights
 
 ```
-At 30 km/h, test gentle braking:
-  └─ ABS engages normally: ☐ YES ☐ NO
-  └─ No error messages: ☐ YES ☐ NO
-  └─ Speed drops correctly: ☐ YES ☐ NO
-
-At 50 km/h, test harder braking:
-  └─ ABS pulsation felt: ☐ YES ☐ NO
-  └─ Motorcycle stops safely: ☐ YES ☐ NO
-  └─ No loss of control: ☐ YES ☐ NO
-```
-
-### Dashboard / Warning Lights
-
-```
-After 5 minutes of riding:
-  □ ABS warning light OFF: ☐ YES ☐ NO ☐ NOT VISIBLE
-  □ Check Engine light OFF: ☐ YES ☐ NO ☐ NOT VISIBLE
-  □ Other warnings: ___________________________
+  □ Brakes (and ABS, if fitted) work normally: ☐ YES ☐ NO
+  □ OEM speedometer works normally: ☐ YES ☐ NO
+  □ Warning lights OFF: ☐ YES ☐ NO
+  □ Other: ___________________________
 ```
 
 **Result**: ☐ PASS ☐ FAIL
@@ -220,14 +235,13 @@ After 5 minutes of riding:
 ### Acceleration / Deceleration Response
 
 ```
-Rapid acceleration (0 → 80 km/h in 5 sec):
+Acceleration:
   └─ BLE speed follows smoothly: ☐ YES ☐ NO
   └─ No glitches in data: ☐ YES ☐ NO
   └─ RPM correlates with speed: ☐ YES ☐ NO
 
-Rapid deceleration (engine braking):
+Deceleration (engine braking):
   └─ Speed drops smoothly: ☐ YES ☐ NO
-  └─ ABS doesn't trigger: ☐ YES ☐ NO
   └─ Gear detection accurate: ☐ YES ☐ NO
 ```
 
@@ -272,16 +286,11 @@ Issue 3: ___________________________________________________________
   └─ Solution: _____________________________________________________
 ```
 
-### Recommendations
+### Changes for the Next Board Revision
 
 ```
-For production hardware:
-□ Solder permanent connections on perfboard
-□ Add waterproof potting around opto-coupler
-□ Upgrade to industrial-grade cable shielding
-□ Integrate into motorcycle fairing for vibration dampening
-□ Add status LED for power indication
-□ Consider redundant sensor (backup speed measurement)
+_________________________________________________________________
+_________________________________________________________________
 ```
 
 ---
@@ -299,10 +308,10 @@ For production hardware:
 
 ## Attachments
 
-- [ ] Photos of breadboard assembly
+- [ ] Photos of the assembled board
 - [ ] Screenshots of BLE app data
 - [ ] Oscilloscope capture (signal waveform)
-- [ ] Test result CSV export from firmware
+- [ ] Serial log
 - [ ] Notes from observations
 
 ---

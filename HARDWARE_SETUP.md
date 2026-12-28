@@ -256,7 +256,7 @@ $<                 save to flash (otherwise lost at power-off)
 
 5. Check each position with `?500` (reports `>gear,rpm` every 500 ms, 0 = neutral). `?0` stops the reports.
 
-`?*500` reports the raw ADC value instead of the gear. The firmware only refreshes this value when the **detected gear changes**, so it can stay frozen while the thresholds are wrong. Do not calibrate from it alone.
+`?*500` reports the raw ADC value instead of the gear, to compare with the calculated values.
 
 ---
 
@@ -333,7 +333,7 @@ The RPM value sent by the firmware is the engine speed **divided by 10** (300 = 
   └─ BLE app matches the OEM tachometer
 
 □ Speed (if wired)
-  ├─ Expected frequency at 50 km/h: ~65 Hz (calculated, see below)
+  ├─ Expected frequency at 50 km/h: ~65 Hz (calculated)
   └─ Note the pulse frequency and the OEM speed to calibrate WHEEL_ABS_TEETH
 
 □ The motorcycle itself
@@ -342,9 +342,8 @@ The RPM value sent by the firmware is the engine speed **divided by 10** (300 = 
   └─ No dashboard warnings
 ```
 
-**Speed is not usable yet:**
-- `WHEEL_ABS_TEETH` (10 pulses per wheel turn, 2150mm tyre) is an estimate for the gearbox speed sensor, still to be calibrated.
-- The formula in `getSpeed()` gives about 1/17 of the real speed *(calculated: ~3 km/h at 50 km/h)*. Fix it before validating the speed.
+**About the speed:**
+- `WHEEL_ABS_TEETH` (10 pulses per wheel turn, 2150mm tyre) is an estimate for the gearbox speed sensor, still to be calibrated: `pulses per turn = frequency x 2.15 x 3.6 / speed`.
 - The speed is only sent over BLE, not in the serial reports.
 
 ---
@@ -359,9 +358,8 @@ The RPM value sent by the firmware is the engine speed **divided by 10** (300 = 
 | RPM 10 times too low | Value sent as RPM / 10 | Multiply by 10 in the app |
 | Neutral never detected | Default thresholds | Calibrate the gear thresholds |
 | Wrong gear | Thresholds not calibrated or not saved | Calibrate, then send `$<` |
-| `?*500` value does not change | Only refreshed on a gear change | Measure J1 pin 3 instead |
 | Speed = 0 always | No pulses on D1 | Check J1 pin 4. If the sensor is open-collector, fit R21 |
-| Speed far too low | `getSpeed()` formula | Fix the firmware (see Phase 4) |
+| Speed wrong by a constant ratio | `WHEEL_ABS_TEETH` not calibrated | Calibrate it (see Phase 4) |
 | `MPU6050 connection failed!` | Module missing or miswired | Check J3 and the module pin order |
 | Connection LED always off | LED reversed or no 12V | Check the LED polarity and the 5V supply |
 
@@ -403,7 +401,7 @@ The RPM value sent by the firmware is the engine speed **divided by 10** (300 = 
 - `doc/` - Datasheets (MAX9924, JST, XIAO)
 - `src/config.h` - Firmware pin map and default thresholds
 - `README.md` - Serial and BLE protocol
-- `TEST_LOG.md` - Test log template (still written for the previous prototype)
+- `TEST_LOG.md` - Test log template for the revA board
 
 ---
 
@@ -415,7 +413,7 @@ The RPM value sent by the firmware is the engine speed **divided by 10** (300 = 
 4. **Calibrate** the gear thresholds
 5. **Run Phase 3** with the engine idling
 6. **First ride** (low speed, parking lot)
-7. **Document results**
+7. **Document results** in `TEST_LOG.md`
 
 ---
 

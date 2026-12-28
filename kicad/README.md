@@ -2,7 +2,7 @@
 
 KiCad project for the BanditBLE board, built from the spec in `../CLAUDE.md`, `src/config.h` and the MAX9924 datasheet.
 
-Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format; KiCad 8/9 will offer to upgrade them.
+Open `BanditBLE.kicad_pro` in KiCad 10 or newer (the files are in KiCad 10 format).
 
 | File | Contents |
 |---|---|
@@ -11,6 +11,7 @@ Open `BanditBLE.kicad_pro` in KiCad 7 or newer. The files are in KiCad 7 format;
 | `BanditBLE.kicad_sym`, `BanditBLE.pretty/` | Project symbols (XIAO nRF52840, MAX9924), XIAO hybrid footprint, MPU6050 area footprint (21 × 16 mm), 2.0 mm mounting hole |
 | `BanditBLE.3dshapes/` | 3D models: XIAO nRF52840 Sense (from `doc/`, re-oriented to match the footprint), JST ZH headers J4 and J3 (KiCad ships none: official JST models from `doc/jst/`, re-oriented to match the footprints) |
 | `BanditBLE_schematic.pdf`, `BanditBLE_pcb_preview.png` | Quick-look exports of the **first, unrouted version** (outdated: re-export from KiCad) |
+| `fab/` | revA fabrication files sent to Seeed Fusion (git tag `revA`): zip, Gerbers, order options |
 | `generator/` | Python scripts that produced the files (`design.py` holds every part and net) |
 
 ## Board layout (x from the left edge, y from the top edge)
@@ -81,12 +82,11 @@ VR+ and VR− are measured on J1 pins 5 and 6.
 - **Crank (VR)**: J1-5/6 → 10k/10k + 1 nF → MAX9924 Mode A2 (datasheet fig. 3: ZERO_EN = INT_THRS = BIAS = GND, internal 2.5 V reference). VCC bypass: C14 10 nF (closest), C13 100 nF, C15 1 µF. All resistors 0805.
   COUT is open-drain, pulled up to **3V3** (R14), so the nRF52 never sees 5 V. Input impedance is high (10k + 100k internal), so tapping the CKP in parallel with the ECU is fine.
 - **Speed (optional)**: J1-4 → R20 100k → D1, with a BAT54S clamp (D20) to 3V3/GND and C20 1 nF to GND.
-  High-impedance input: it draws only ~90 µA from the bike's speed line at 12 V, so it does not disturb the speedometer. 5 V or 12 V pulses are clamped to the 3V3 rail. τ = 0.1 ms, much shorter than the ~2 ms between pulses at 50 km/h. The signal is **not inverted**.
+  High-impedance input: it draws only ~90 µA from the bike's speed line at 12 V, so it does not disturb the speedometer. 5 V or 12 V pulses are clamped to the 3V3 rail. τ = 0.1 ms, much shorter than the ~15 ms between pulses at 50 km/h (calculated with the 10 pulses per wheel turn of `src/config.h`, still to be calibrated). The signal is **not inverted**.
   R21 10k (pull-up from SPEED_IN to 3V3) is **DNP**: fit it only if the speed sensor is open-collector with no pull-up on the bike side.
-  (The TLP291 opto was removed: with a common ground it gave no isolation and loaded the sensor line with 8–23 mA.)
 - **Gear (0–5 V)**: J1-3 → fixed divider R30 68k / R31 100k (1 %) → A0. Ratio 0.595: 5 V gives 2.98 V, and 5.5 V (ECU sensor supply at +10 %) gives 3.27 V.
   It loads the ECU signal with only ~30 µA. The BAT54S clamps A0 to 3V3/GND, and C30 100 nF gives the ADC a low-impedance source (Thevenin ~40k, τ ≈ 4 ms).
-  **Recalibrate `DEFAULT_GEAR1..6`** (ADC value = 0.595 × input voltage).
+  **Recalibrate the gear thresholds** (voltage on A0 = 0.595 × input voltage), see `../HARDWARE_SETUP.md`.
 - **Connection-state LED**: J2 female header, pin 1 anode (top), pin 2 cathode. Driven by D2 through a 2N7002 on the low side (R51 100 Ω gate, R52 100k pull-down), powered from +5 V through R50 220 Ω (~13 mA for a red 3 mm LED).
 - **Button**: SW1 connects D10 to GND when pressed. It has no external pull-up: the firmware must use `INPUT_PULLUP` and debounce it.
 - **IMU**: J3 `3V3 GND SDA SCL INT`. R40/R41 4.7k I²C pull-ups are DNP because GY-521 boards already have them.
@@ -148,7 +148,7 @@ Passive references (R, C, D, Q, F) are on the fab layer to keep the silkscreen c
 
 1. After any change: press **B** to fill the zones, then run ERC and DRC.
 2. Check the XIAO footprint, the R-78E and the MPU hole positions against your modules (print 1:1).
-3. Generate the fabrication files (Gerber, drill).
+3. For a new revision, regenerate the fabrication files (Gerber, drill). Those of revA are in `fab/`.
 
 ## Regenerating
 

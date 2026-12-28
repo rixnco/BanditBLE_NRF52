@@ -82,7 +82,7 @@ settings.reset();  // valeurs par défaut (RAM)
 
 // Accesseurs typés (idx 1..6 pour les gears)
 uint16_t g1 = settings.getGear(1);
-settings.setGear(1, 1500);
+settings.setGear(1, 102);
 
 int16_t x, y, z;
 settings.getImuOffsets(x, y, z);
@@ -172,22 +172,24 @@ initProtocol(settings, banditApp, banditApp);  // injection dans la couche I/O
 ### Traitement des commandes
 
 ```cpp
-// Buffers pour accumulated input
+// protocol.cpp : un buffer par canal, un caractère traité par canal et par appel
 static char serialBuffer[64];
-static uint8_t serialCount = 0;
+static uint8_t serialReceived = 0;
 
 void processInput() {
-  // Process Serial
-  while (Serial.available()) {
+  // Report périodique, tiré via SensorProvider (banditApp)
+  uint32_t period = g_protocol->getReportPeriod();
+  if (period > 0 && millis() - _lastReport > period) {
+    _lastReport = millis();
+    g_protocol->sendReport();
+  }
+
+  // Serial (même traitement pour le BLE UART)
+  if (Serial.available()) {
     int c = Serial.read();
-    if (c == '\n') {
-      serialBuffer[serialCount] = 0;
-      protocol.processCommand(serialBuffer);
-      serialCount = 0;
-    } else if (c != '\r' && c != ' ' && c != '\t') {
-      if (serialCount < 63) {
-        serialBuffer[serialCount++] = c;
-      }
+    if (processCharacter(c, serialBuffer, &serialReceived)) {  // fin de ligne
+      g_protocol->processCommand(serialBuffer);
+      serialReceived = 0;
     }
   }
 }
@@ -195,10 +197,9 @@ void processInput() {
 void loop() {
   processInput();
   
-  // ... sensor reading (met à jour currentGear/currentRPM/currentGearRaw) ...
-  
-  // Les reports sont émis par processInput() qui tire les valeurs
-  // via SensorProvider (banditApp) — aucun paramètre à passer.
+  // ... lecture des capteurs toutes les 100 ms ...
+  // currentGearRaw : mis à jour à chaque lecture
+  // currentGear    : mis à jour après l'anti-rebond de 300 ms
 }
 ```
 
@@ -229,7 +230,7 @@ OUTPUT_PRINT("OK");
 ### Après (loose coupling)
 ```cpp
 // ProtocolHandler utilise SettingsManager& (injecté) + accesseurs typés
-m_settings.setGear(1, 1500);
+m_settings.setGear(1, 102);
 m_settings.save();
 
 // Sortie via Print& passé au constructeur ; report tiré via SensorProvider
