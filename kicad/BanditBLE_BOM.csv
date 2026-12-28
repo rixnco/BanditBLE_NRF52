@@ -1,0 +1,30 @@
+﻿Repères;Qté/carte;Qté à commander;Description;Fabricant;Référence fabricant;Code Farnell;Code RS;Remarque
+C1;1;5;10 uF 50 V X7R 1206;Murata;GRM31CR71H106KA12L;;;
+C2 C4 C6 C13 C30;5;20;100 nF 50 V X7R 0805;Murata;GRM21BR71H104KA01L;;;
+C10 C20;2;10;1 nF 50 V C0G 0805;Murata;GRM2165C1H102JA01D;;;
+C14;1;10;10 nF 50 V X7R 0805;Murata;GRM216R71H103KA01D;;;
+C15;1;10;1 uF 25 V X7R 0805;Murata;GRM21BR71E105KA99L;;;
+C3;1;5;22 uF 10 V X5R 0805;Murata;GRM21BR61A226ME51L;;;
+C5;1;5;10 uF 25 V X5R 0805;Murata;GRM21BR61E106KA73L;;;
+R10 R11 R14;3;10;10 k 1 % 0805;Yageo;RC0805FR-0710KL;;;R21 non montee
+R30;1;10;68 k 1 % 0805;Yageo;RC0805FR-0768KL;;;
+R20 R31 R52;3;10;100 k 1 % 0805;Yageo;RC0805FR-07100KL;;;
+R50;1;10;220 R 1 % 0805;Yageo;RC0805FR-07220RL;;;
+R51;1;10;100 R 1 % 0805;Yageo;RC0805FR-07100RL;;;
+D1;1;2;Schottky 40 V 3 A SMA;Diodes Inc;B340A-13-F;1843668;;Remplace SS34 : meme courant, boitier SMA
+D2;1;2;TVS 16 V bidirectionnelle SMB;Littelfuse;SMBJ16CA;2762829;171-4292;RS annonce arret de la reference
+D3;1;5;Schottky 40 V 1 A SMA;onsemi;SS14;1467537;739-0467;
+D20 D30;2;5;Double Schottky SOT-23;Nexperia;BAT54S,215;2319271;544-4584;
+Q1;1;5;MOSFET N 60 V SOT-23;Nexperia;2N7002,215;1510761;;
+F1;1;2;Polyfuse 0,5 A 24 V 1206;Littelfuse;1206L050/24WR;4036481;;
+SW1;1;2;Poussoir CMS 4 x 3 x 2 mm;XUNPU;TS-1088-AR02016;;;
+U2;1;1;Convertisseur 5 V 0,5 A;Recom;R-78E5.0-0.5;2078564;;
+U3;1;2;Interface capteur VR, uMAX-10;Analog Devices;MAX9924UAUB+T;2516782;;1 de rechange
+U1;1;1;XIAO nRF52840 Sense;Seeed Studio;102010469;4060352;250-0968;
+J1;1;1;Barrette male 1x6 2,54 mm;Harwin;M20-9990646;;;
+J2;1;1;Barrette femelle 1x2 2,54 mm;Harwin;M20-7820246;;;
+J3;1;2;JST ZH 5 points vertical;JST;B5B-ZR(LF)(SN);1830902;762-0816;"Broches 2,7 mm ; voir B5B-ZR-3.4"
+J4;1;2;JST ZH 3 points vertical;JST;B3B-ZR(LF)(SN);9491783;;"Broches 2,7 mm ; voir B3B-ZR-3.4"
+cable J3;0;2;Boitier femelle ZH 5 points;JST;ZHR-5;;;Option
+cable J4;0;2;Boitier femelle ZH 3 points;JST;ZHR-3;;;Option
+cables;0;20;Contact a sertir ZH;JST;SZH-002T-P0.5;;;"Option ; pince a sertir necessaire"

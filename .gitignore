@@ -3,3 +3,14 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# KiCad: local settings, caches, backups and reports
+*.kicad_prl
+fp-info-cache
+~*.lck
+*-backups/
+kicad/.history/
+kicad/.mcp-backups/
+kicad/DRC.rpt
+kicad/*_drc_violations.json
+kicad/*.dsn
