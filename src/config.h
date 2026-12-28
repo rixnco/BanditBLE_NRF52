@@ -66,7 +66,8 @@
 #define IMU_I2C_BUS           0      // Wire (I2C0)
 #define IMU_I2C_SDA           4      // P0_04 (SDA for I2C0)
 #define IMU_I2C_SCL           5      // P0_05 (SCL for I2C0)
-#define IMU_ACCEL_RANGE       1      // 0=±2g, 1=±8g, 2=±16g (±8g for motorcycling)
+#define IMU_ACCEL_RANGE       2      // 0=±2g, 1=±4g, 2=±8g, 3=±16g (±8g for motorcycling)
+#define IMU_ACCEL_LSB_PER_G   (16384 >> IMU_ACCEL_RANGE)  // raw units per g: 4096 at ±8g
 #define IMU_DLPF_BW           4      // DLPF: 0=260Hz, 1=184Hz, 2=94Hz, 3=44Hz, 4=21Hz, 5=10Hz, 6=5Hz
 #define IMU_ZERO_CALIB        1      // Enable zero-g calibration at startup (100 samples @ rest)
 #endif

@@ -39,6 +39,12 @@ static LSM6DS3 myIMU(I2C_MODE, IMU_I2C_ADDR);
 
 #ifdef IMU_USE_MPU6050_DMP
 static MPU6050 mpu;
+
+// Convert a raw MPU6050 acceleration to milli-g
+static int16_t rawToMilliG(int32_t raw)
+{
+  return (int16_t)(raw * 1000 / IMU_ACCEL_LSB_PER_G);
+}
 #endif
 
 struct {
@@ -268,7 +274,7 @@ void setup()
     Serial.println("MPU6050 connection OK!");
     
     // Configure accelerometer full-scale range
-    // 0=±2g, 1=±8g, 2=±16g (IMU_ACCEL_RANGE default=1 for ±8g)
+    // 0=±2g, 1=±4g, 2=±8g, 3=±16g (IMU_ACCEL_RANGE default=2 for ±8g)
     mpu.setFullScaleAccelRange(IMU_ACCEL_RANGE);
     Serial.print("#MPU6050 Full-Scale: ±");
     Serial.print((2 << IMU_ACCEL_RANGE));
@@ -282,39 +288,11 @@ void setup()
     Serial.println(IMU_DLPF_BW);
     
 #ifdef IMU_ZERO_CALIB
-    // Zero-g calibration: read 100 samples at rest to get average offsets
-    // This compensates for manufacturing offsets and orientation bias
+    // Zero-g calibration at rest, at any orientation (gravity is included in the offsets).
+    // The result stays in RAM and replaces the stored offsets until the next boot.
     if (getRPM() == 0)  // Only calibrate when engine is stopped
     {
-      Serial.println("#Calibrating MPU6050 zero-g offsets...");
-      int16_t ax_sum = 0, ay_sum = 0, az_sum = 0;
-      const int calib_samples = 100;
-      
-      for (int i = 0; i < calib_samples; i++) {
-        int16_t ax, ay, az;
-        mpu.getAcceleration(&ax, &ay, &az);
-        ax_sum += ax;
-        ay_sum += ay;
-        az_sum += az;
-        delay(10);
-      }
-      
-      // Calculate average offsets (works at any orientation: horizontal or kickstand)
-      int16_t ax_offset = ax_sum / calib_samples;
-      int16_t ay_offset = ay_sum / calib_samples;
-      int16_t az_offset = az_sum / calib_samples;
-      // Note: We use raw offsets without gravity compensation.
-      // This ensures calibration works whether bike is upright, on kickstand, or at any angle.
-      
-      mpu.setXAccelOffset(ax_offset);
-      mpu.setYAccelOffset(ay_offset);
-      mpu.setZAccelOffset(az_offset);
-      Serial.print("#MPU6050 offsets: X=");
-      Serial.print(ax_offset);
-      Serial.print(" Y=");
-      Serial.print(ay_offset);
-      Serial.print(" Z=");
-      Serial.println(az_offset);
+      calibrateIMU();
     }
 #endif
   }
@@ -483,7 +461,7 @@ void loop()
       readAcceleration();
       
       // Accelerometer: bytes 5-10 (3x int16_t LE, normalized to milli-g)
-      // Both LSM6DS3 and MPU6050 normalized to ±2000 milli-g range
+      // Full scale: ±2000 milli-g for the LSM6DS3, ±8000 milli-g for the MPU6050
       // X-axis (bytes 5-6)
       characteristic_buffer[5] = (currentAccel.x) & 0xFF;
       characteristic_buffer[6] = (currentAccel.x >> 8) & 0xFF;
@@ -686,8 +664,9 @@ void calibrateIMU()
 #endif
 
 #ifdef IMU_USE_MPU6050_DMP
-  // MPU6050 hardware calibration: read raw offsets and apply via registers
-  int16_t ax_sum = 0, ay_sum = 0, az_sum = 0;
+  // MPU6050 software calibration: average 100 samples and store the result in milli-g.
+  // The offset registers of the chip are left alone: they hold its factory trim.
+  int32_t ax_sum = 0, ay_sum = 0, az_sum = 0;  // 100 samples overflow an int16_t
   const int calib_samples = 100;
   
   for (int i = 0; i < calib_samples; i++) {
@@ -699,20 +678,9 @@ void calibrateIMU()
     delay(10);
   }
   
-  // Calculate average offsets (raw units at ±8g: ~4096 LSB/g)
-  int16_t ax_offset = ax_sum / calib_samples;
-  int16_t ay_offset = ay_sum / calib_samples;
-  int16_t az_offset = az_sum / calib_samples;
-  
-  // Apply hardware offsets
-  mpu.setXAccelOffset(ax_offset);
-  mpu.setYAccelOffset(ay_offset);
-  mpu.setZAccelOffset(az_offset);
-  
-  // Store in settings as milli-g (for reference: 4096 LSB/g at ±8g = 244 milli-g/LSB)
-  int16_t imu_x = (int16_t)(ax_offset / 4.096f);
-  int16_t imu_y = (int16_t)(ay_offset / 4.096f);
-  int16_t imu_z = (int16_t)(az_offset / 4.096f);
+  int16_t imu_x = rawToMilliG(ax_sum / calib_samples);
+  int16_t imu_y = rawToMilliG(ay_sum / calib_samples);
+  int16_t imu_z = rawToMilliG(az_sum / calib_samples);
   settings.setImuOffsets(imu_x, imu_y, imu_z);
   
   Serial.print("#MPU6050 calibration: X=");
@@ -761,17 +729,17 @@ static bool readAcceleration()
 
 #ifdef IMU_USE_MPU6050_DMP
   // Read MPU6050 raw acceleration and normalize to milli-g
-  // MPU6050 at ±8g: 4096 LSB/g → raw / 4.096 = milli-g
+  // (full scale set by IMU_ACCEL_RANGE)
   
   int16_t ax, ay, az;
   mpu.getAcceleration(&ax, &ay, &az);
   
   // Normalize to milli-g
-  int16_t accel_x_mg = (int16_t)(ax / 4.096f);
-  int16_t accel_y_mg = (int16_t)(ay / 4.096f);
-  int16_t accel_z_mg = (int16_t)(az / 4.096f);
+  int16_t accel_x_mg = rawToMilliG(ax);
+  int16_t accel_y_mg = rawToMilliG(ay);
+  int16_t accel_z_mg = rawToMilliG(az);
   
-  // Apply calibration offsets (hardware offsets already applied at register level)
+  // Apply calibration offsets (subtract to remove bias)
   int16_t off_x, off_y, off_z;
   settings.getImuOffsets(off_x, off_y, off_z);
   currentAccel.x = accel_x_mg - off_x;
