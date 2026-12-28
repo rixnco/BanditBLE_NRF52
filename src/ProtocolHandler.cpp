@@ -7,7 +7,8 @@ ProtocolHandler::ProtocolHandler(Print& out,
                                  SensorProvider& sensors,
                                  BanditController& controller)
   : m_out(out), m_settings(settings), m_sensors(sensors), m_controller(controller),
-    m_reportPeriod(0), m_reportUseADC(false) {
+    m_reportPeriod(0), m_reportUseADC(false),
+    m_fromBLE(false), m_reportFromBLE(false), m_overrideFromBLE(false) {
 }
 
 // Get parameter ID from string name
@@ -27,8 +28,9 @@ static int getParamID(const char* str, char** endptr) {
   return -1;
 }
 
-void ProtocolHandler::processCommand(const char* buffer) {
+void ProtocolHandler::processCommand(const char* buffer, bool fromBLE) {
   if (buffer[0] == 0) return;
+  m_fromBLE = fromBLE;
 
   LOG_DEBUG(PROTO, "command: %s", buffer);
 
@@ -137,6 +139,7 @@ void ProtocolHandler::handleQueryRequest(const char* buffer) {
     }
     m_reportUseADC = useADC;
     m_reportPeriod = period;
+    m_reportFromBLE = m_fromBLE;
     sendAck();
   }
 }
@@ -148,6 +151,7 @@ void ProtocolHandler::handleOverrideRequest(const char* buffer) {
     ++ptr;
     if (*ptr == 0) {
       m_controller.onOverride(false, 0, 0);
+      m_overrideFromBLE = false;
       sendAck();
       return;
     }
@@ -171,6 +175,7 @@ void ProtocolHandler::handleOverrideRequest(const char* buffer) {
   }
   
   m_controller.onOverride(true, (int)rpm_ul, (int)gear_ul);
+  m_overrideFromBLE = m_fromBLE;
   
   // Don't send ACK for override (handled differently)
 }
@@ -255,6 +260,17 @@ void ProtocolHandler::sendParam(int p) {
 void ProtocolHandler::sendSettings() {
   for (int i = 0; i < 7; i++) {
     sendParam(i);
+  }
+}
+
+void ProtocolHandler::onBLEDisconnected() {
+  if (m_reportFromBLE) {
+    m_reportPeriod = 0;
+    m_reportFromBLE = false;
+  }
+  if (m_overrideFromBLE) {
+    m_controller.onOverride(false, 0, 0);
+    m_overrideFromBLE = false;
   }
 }
 

@@ -218,6 +218,7 @@ Syntax: `?[*][value]`
 | `?[*]0` | Stop periodic report |
 
 A single report is followed by `!OK` and does not change a running periodic report.
+A periodic report requested over BLE stops when the client disconnects.
 
 ### `!` — Override
 
@@ -227,6 +228,7 @@ A single report is followed by `!OK` and does not change a running periodic repo
 | `!!` | Disable override |
 
 When override is active the **red LED** is on and the real sensor inputs are ignored.
+An override requested over BLE is disabled when the client disconnects.
 
 ### Response tokens
 

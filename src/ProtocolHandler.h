@@ -33,7 +33,10 @@ public:
                   BanditController& controller);
 
   // Process a complete command line
-  void processCommand(const char* buffer);
+  void processCommand(const char* buffer, bool fromBLE = false);
+
+  // Stops the periodic report and the override, if they were requested over BLE
+  void onBLEDisconnected();
 
   void setReportMode(bool useADC, uint32_t period = 0);
   void sendReport();             // in the current report mode
@@ -51,6 +54,10 @@ private:
 
   uint32_t m_reportPeriod;
   bool m_reportUseADC;
+
+  bool m_fromBLE;           // origin of the current command
+  bool m_reportFromBLE;     // of the running periodic report
+  bool m_overrideFromBLE;   // of the active override
 
   void handleParamRequest(const char* buffer);
   void handleQueryRequest(const char* buffer);

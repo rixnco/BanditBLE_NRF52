@@ -38,6 +38,7 @@ static uint8_t serialReceived = 0;
 
 static char bleBuffer[64];
 static uint8_t bleReceived = 0;
+static volatile bool bleDisconnected = false;
 
 static uint32_t _lastReport = 0;
 
@@ -50,6 +51,11 @@ void initProtocol(SettingsManager& settings, SensorProvider& sensors, BanditCont
     Console.begin(*g_protocol);
 #endif
   }
+}
+
+void protocolBLEDisconnected()
+{
+  bleDisconnected = true;
 }
 
 void processInput()
@@ -82,10 +88,15 @@ void processInput()
   if (nrfuart.available()) {
     int c = nrfuart.read();
     if (processCharacter(c, bleBuffer, &bleReceived)) {
-      g_protocol->processCommand(bleBuffer);
+      g_protocol->processCommand(bleBuffer, true);
       bleReceived = 0;
       bleBuffer[0] = 0;
     }
+  } else if (bleDisconnected) {
+    // Every command received before the disconnection has been processed
+    bleDisconnected = false;
+    bleReceived = 0;   // command cut by the disconnection: not for the next client
+    g_protocol->onBLEDisconnected();
   }
 }
 

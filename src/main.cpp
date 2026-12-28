@@ -820,6 +820,7 @@ static void disconnect_callback(uint16_t conn_handle, uint8_t reason)
   (void) reason;
 
   digitalWrite(CONN_LED_PIN, CONN_LED_OFF);
+  protocolBLEDisconnected();
 
   Console.println();
   Console.print("Disconnected, reason = 0x"); Console.println(reason, HEX);
