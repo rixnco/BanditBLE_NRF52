@@ -217,7 +217,7 @@ pio run -e xiao-ble-sense -t upload --upload-port COMx
 pio device monitor -b 115200
 ```
 
-Replace `COMx` with the port of your XIAO (default in `platformio.ini`: `COM60`).
+Replace `COMx` with the port of your XIAO (default in `platformio.ini`: `COM19`).
 The monitor opens a terminal: type `help` at the `bandit>` prompt (see `README.md`).
 On USB power alone, the MAX9924 and the connection LED are **not powered**: they need 12V on J1.
 
