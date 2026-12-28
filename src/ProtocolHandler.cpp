@@ -120,10 +120,9 @@ void ProtocolHandler::handleQueryRequest(const char* buffer) {
     ++ptr;
   }
   
-  m_reportUseADC = useADC;
-  
   if (*ptr == 0) {
-    // Single report - will be sent by caller via sendReport()
+    // Single report: does not change the mode or period of a running periodic report
+    sendReport(useADC);
     sendAck();
   } else {
     // Periodic report
@@ -133,6 +132,7 @@ void ProtocolHandler::handleQueryRequest(const char* buffer) {
       sendError("Invalid period");
       return;
     }
+    m_reportUseADC = useADC;
     m_reportPeriod = period;
     sendAck();
   }
@@ -260,12 +260,16 @@ void ProtocolHandler::setReportMode(bool useADC, uint32_t period) {
 }
 
 void ProtocolHandler::sendReport() {
+  sendReport(m_reportUseADC);
+}
+
+void ProtocolHandler::sendReport(bool useADC) {
   uint8_t  gear    = m_sensors.getCurrentGear();
   uint16_t rpm     = m_sensors.getCurrentRPM();
   uint16_t adc_raw = m_sensors.getCurrentGearRaw();
 
   m_out.print(">");
-  if (m_reportUseADC) {
+  if (useADC) {
     m_out.print("*");
     m_out.print((int)adc_raw);
   } else {

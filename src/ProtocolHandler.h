@@ -36,7 +36,8 @@ public:
   void processCommand(const char* buffer);
 
   void setReportMode(bool useADC, uint32_t period = 0);
-  void sendReport();
+  void sendReport();             // in the current report mode
+  void sendReport(bool useADC);
 
   // Getters for report mode state
   bool isADCMode() const { return m_reportUseADC; }
