@@ -327,6 +327,10 @@ void setup()
 
   // Enable GPIOTE interrupt for wheel sensor
   NRF_GPIOTE->INTENSET = (GPIOTE_INTENSET_IN4_Enabled << GPIOTE_INTENSET_IN4_Pos);
+  // Priority 3 is mandatory: the SoftDevice refuses to start (no BLE) when an interrupt
+  // is enabled with a priority it reserves, such as the default priority 0.
+  NVIC_ClearPendingIRQ(GPIOTE_IRQn);
+  NVIC_SetPriority(GPIOTE_IRQn, 3);
   NVIC_EnableIRQ(GPIOTE_IRQn);
 #endif
   
@@ -343,7 +347,9 @@ void setup()
   // Note: All config***() function must be called before begin()
   Bluefruit.configPrphBandwidth(BANDWIDTH_HIGH);
 
-  Bluefruit.begin();
+  if (!Bluefruit.begin()) {
+    Serial.println("#Configuring BLE...KO");
+  }
   Bluefruit.setTxPower(4);        // Check bluefruit.h for supported values
   Bluefruit.setName("BANDIT");    // useful testing with multiple central connections
   Bluefruit.Periph.setConnectCallback(connect_callback);
