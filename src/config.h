@@ -86,6 +86,11 @@
 #define DEFAULT_GEAR6         234
 
 
+// USB terminal feature: prompt, line editing and history on the USB serial port.
+// Comment to get the raw serial protocol, without echo (for a program on the PC).
+#define ENABLE_USB_CONSOLE
+
+
 // Storage feature
 
 // Persist settings in external SPI flash (P25Q16H).

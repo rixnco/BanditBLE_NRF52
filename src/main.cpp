@@ -13,6 +13,7 @@
 #include "SettingsManager.h"
 #include "ProtocolHandler.h"
 #include "protocol.h"
+#include "UsbConsole.h"
 
 
 
@@ -661,7 +662,7 @@ static uint8_t readGEAR(uint16_t* rawValue)
 
 void calibrateIMU()
 {
-  Serial.println("#IMU calibration starting...");
+  Console.println("#IMU calibration starting...");
   
 #ifdef IMU_USE_LSM6DS3
   // LSM6DS3 software calibration: read 100 samples and store averages
@@ -684,12 +685,12 @@ void calibrateIMU()
   int16_t imu_z = (int16_t)(az_sum / calib_samples * 1000.0f);
   settings.setImuOffsets(imu_x, imu_y, imu_z);
   
-  Serial.print("#LSM6DS3 calibration: X=");
-  Serial.print(imu_x);
-  Serial.print(" Y=");
-  Serial.print(imu_y);
-  Serial.print(" Z=");
-  Serial.println(imu_z);
+  Console.print("#LSM6DS3 calibration: X=");
+  Console.print(imu_x);
+  Console.print(" Y=");
+  Console.print(imu_y);
+  Console.print(" Z=");
+  Console.println(imu_z);
 #endif
 
 #ifdef IMU_USE_MPU6050_DMP
@@ -712,16 +713,16 @@ void calibrateIMU()
   int16_t imu_z = rawToMilliG(az_sum / calib_samples);
   settings.setImuOffsets(imu_x, imu_y, imu_z);
   
-  Serial.print("#MPU6050 calibration: X=");
-  Serial.print(imu_x);
-  Serial.print(" Y=");
-  Serial.print(imu_y);
-  Serial.print(" Z=");
-  Serial.println(imu_z);
+  Console.print("#MPU6050 calibration: X=");
+  Console.print(imu_x);
+  Console.print(" Y=");
+  Console.print(imu_y);
+  Console.print(" Z=");
+  Console.println(imu_z);
 #endif
   
   LOG_INFO(IMU, "calibration: x=%d y=%d z=%d mg", imu_x, imu_y, imu_z);
-  Serial.println("#IMU calibration complete - use $< to save settings");
+  Console.println("#IMU calibration complete - use $< to save settings");
 }
 
 #endif
@@ -797,8 +798,8 @@ static void connect_callback(uint16_t conn_handle)
   char central_name[32] = { 0 };
   connection->getPeerName(central_name, sizeof(central_name)-1);
 
-  Serial.print("Connected to ");
-  Serial.println(central_name);
+  Console.print("Connected to ");
+  Console.println(central_name);
   LOG_INFO(BLE, "connected to %s", central_name);
 
 }
@@ -815,27 +816,27 @@ static void disconnect_callback(uint16_t conn_handle, uint8_t reason)
 
   digitalWrite(CONN_LED_PIN, CONN_LED_OFF);
 
-  Serial.println();
-  Serial.print("Disconnected, reason = 0x"); Serial.println(reason, HEX);
+  Console.println();
+  Console.print("Disconnected, reason = 0x"); Console.println(reason, HEX);
   LOG_INFO(BLE, "disconnected, reason=0x%02X", reason);
 }
 
 static void cccd_callback(uint16_t conn_hdl, BLECharacteristic* chr, uint16_t cccd_value)
 {
     // Display the raw request packet
-    Serial.print("CCCD Updated: ");
-    //Serial.printBuffer(request->data, request->len);
-    Serial.print(cccd_value);
-    Serial.println("");
+    Console.print("CCCD Updated: ");
+    //Console.printBuffer(request->data, request->len);
+    Console.print(cccd_value);
+    Console.println("");
     LOG_DEBUG(BLE, "CCCD=%u", cccd_value);
 
     // Check the characteristic this CCCD update is associated with in case
     // this handler is used for multiple CCCD records.
     if (chr->uuid == rpmCharacteristic.uuid) {
         if (chr->notifyEnabled(conn_hdl)) {
-            Serial.println("RPM Measurement 'Notify' enabled");
+            Console.println("RPM Measurement 'Notify' enabled");
         } else {
-            Serial.println("RPM Measurement 'Notify' disabled");
+            Console.println("RPM Measurement 'Notify' disabled");
         }
     }
 }

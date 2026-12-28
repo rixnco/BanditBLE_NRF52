@@ -140,6 +140,17 @@ protocol.sendReport();
 
 ---
 
+### 6. **UsbConsole / Cli** (`UsbConsole.h`, `Cli.h`)
+Terminal du port USB (CDC). `Cli` gère l'édition de ligne et l'historique, `UsbConsole`
+transmet la commande validée à `ProtocolHandler`.
+
+`Console` est un `Print` qui remplace `Serial` après `Console.begin()` :
+- réponse à une commande tapée au terminal : écrite tout de suite ;
+- autre texte (reports, callbacks BLE, réponses au BLE) : mis en mémoire, puis affiché
+  au-dessus de la ligne en cours de saisie par `Console.update()`.
+
+---
+
 ## Usage dans main.cpp
 
 ### Initialisation
@@ -172,9 +183,9 @@ initProtocol(settings, banditApp, banditApp);  // injection dans la couche I/O
 ### Traitement des commandes
 
 ```cpp
-// protocol.cpp : un buffer par canal, un caractère traité par canal et par appel
-static char serialBuffer[64];
-static uint8_t serialReceived = 0;
+// protocol.cpp : USB géré par la console, BLE UART lu caractère par caractère
+static char bleBuffer[64];
+static uint8_t bleReceived = 0;
 
 void processInput() {
   // Report périodique, tiré via SensorProvider (banditApp)
@@ -184,12 +195,16 @@ void processInput() {
     g_protocol->sendReport();
   }
 
-  // Serial (même traitement pour le BLE UART)
-  if (Serial.available()) {
-    int c = Serial.read();
-    if (processCharacter(c, serialBuffer, &serialReceived)) {  // fin de ligne
-      g_protocol->processCommand(serialBuffer);
-      serialReceived = 0;
+  // USB : édition de ligne, puis processCommand() (sans ENABLE_USB_CONSOLE,
+  // Serial est lu comme le BLE UART)
+  Console.update();
+
+  // BLE UART
+  if (nrfuart.available()) {
+    int c = nrfuart.read();
+    if (processCharacter(c, bleBuffer, &bleReceived)) {  // fin de ligne
+      g_protocol->processCommand(bleBuffer);
+      bleReceived = 0;
     }
   }
 }

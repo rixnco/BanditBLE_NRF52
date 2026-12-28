@@ -175,6 +175,21 @@ Text-based, line-terminated (`\n`). The first character of each line is the opco
 
 **All commands work on both Serial (USB) and BLE UART simultaneously.** Responses are sent to both channels if a BLE client is connected.
 
+### USB terminal
+
+The USB serial port runs a terminal with a `bandit>` prompt. Open it with any ANSI terminal (PuTTY, Tera Term, `pio device monitor`) and type the commands below. `help` lists them.
+
+| Key | Action |
+|---|---|
+| Left, Right, Home, End | Move in the line |
+| Backspace, Delete | Delete a character |
+| Up, Down | Previous and next commands (the last 6) |
+| Page Up, Page Down | Oldest command, back to the line being typed |
+
+Periodic reports, BLE events and responses to BLE commands are printed above the line being typed.
+
+The terminal echoes what it receives and sends escape sequences. For a program that talks to the USB port, comment `ENABLE_USB_CONSOLE` in `config.h`: the port then carries the raw protocol, as BLE UART always does.
+
 ### `$` — Parameters
 
 | Command | Description |
@@ -271,6 +286,7 @@ Controlled by `#define SETTINGS_USE_EXTERNAL_FLASH` in `config.h`:
 | `IMU_ACCEL_RANGE` | `config.h` | 2 | MPU6050 range: 0=±2g, 1=±4g, 2=±8g, 3=±16g |
 | `IMU_DLPF_BW` | `config.h` | 4 | Digital Low Pass Filter mode (MPU6050 only) |
 | `DEFAULT_GEAR1..6` | `config.h` | 102–234 | ADC thresholds for gear detection |
+| `ENABLE_USB_CONSOLE` | `config.h` | defined | Terminal on the USB serial port (commented: raw protocol) |
 | `SETTINGS_USE_EXTERNAL_FLASH` | `config.h` | defined | Select flash vs BLEBondStore |
 | `SETTINGS_FLASH_ADDR` | `config.h` | `0x1FF000` | Flash address for settings page |
 

@@ -3,14 +3,15 @@
 #include "protocol.h"
 #include "ProtocolHandler.h"
 #include "SettingsManager.h"
+#include "UsbConsole.h"
 
 extern BLEUart nrfuart;
 
-// Create a dual-output stream that writes to Serial and BLE UART
+// Create a dual-output stream that writes to USB and BLE UART
 class DualOutputStream : public Print {
 public:
   size_t write(uint8_t byte) override {
-    Serial.write(byte);
+    Console.write(byte);
 
     // Each write to the BLE UART is a notification: send whole lines
     m_line[m_length++] = byte;
@@ -30,8 +31,10 @@ private:
 static DualOutputStream dualOut;
 static ProtocolHandler* g_protocol = nullptr;
 
+#ifndef ENABLE_USB_CONSOLE
 static char serialBuffer[64];
 static uint8_t serialReceived = 0;
+#endif
 
 static char bleBuffer[64];
 static uint8_t bleReceived = 0;
@@ -43,6 +46,9 @@ static bool processCharacter(int c, char* buffer, uint8_t* count);
 void initProtocol(SettingsManager& settings, SensorProvider& sensors, BanditController& controller) {
   if (!g_protocol) {
     g_protocol = new ProtocolHandler(dualOut, settings, sensors, controller);
+#ifdef ENABLE_USB_CONSOLE
+    Console.begin(*g_protocol);
+#endif
   }
 }
 
@@ -59,6 +65,9 @@ void processInput()
   }
 
   // Process Serial input
+#ifdef ENABLE_USB_CONSOLE
+  Console.update();
+#else
   if (Serial.available()) {
     int c = Serial.read();
     if (processCharacter(c, serialBuffer, &serialReceived)) {
@@ -67,6 +76,7 @@ void processInput()
       serialBuffer[0] = 0;
     }
   }
+#endif
 
   // Process BLE UART input (if connected)
   if (nrfuart.available()) {
