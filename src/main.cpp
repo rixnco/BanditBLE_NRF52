@@ -60,6 +60,24 @@ struct {
 
 static bool readAcceleration();
 
+static bool imuReady = false;   // found and configured at startup
+
+// False if the IMU was not found at startup, or no longer answers
+static bool isIMUConnected()
+{
+  if (!imuReady) return false;
+#ifdef IMU_USE_LSM6DS3
+  TwoWire& bus = Wire1;
+  const uint8_t addr = IMU_I2C_ADDR;
+#else
+  TwoWire& bus = Wire;
+  const uint8_t addr = MPU6050_DEFAULT_ADDRESS;
+#endif
+  bus.beginTransmission(addr);
+  bus.write((uint8_t)0);   // only selects a register
+  return bus.endTransmission() == 0;
+}
+
 #endif
 
 BLEDis  bledis;  // device information
@@ -114,7 +132,7 @@ void setOverride(bool override, int rpm, int gear) {
 static SettingsManager settings(getDefaultSettingsStore());
 
 #ifdef ENABLE_ACCELEROMETER
-void calibrateIMU();
+bool calibrateIMU();
 #endif
 
 // Application façade exposed to the protocol layer through interfaces,
@@ -125,13 +143,23 @@ public:
   uint16_t getCurrentRPM() override     { return currentRPM; }
   uint16_t getCurrentGearRaw() override { return currentGearRaw; }
 
+  bool isIMUPresent() override {
+#ifdef ENABLE_ACCELEROMETER
+    return isIMUConnected();
+#else
+    return false;
+#endif
+  }
+
   void onOverride(bool enabled, int rpm, int gear) override {
     setOverride(enabled, rpm, gear);
   }
 
-  void onCalibrateIMU() override {
+  bool onCalibrateIMU() override {
 #ifdef ENABLE_ACCELEROMETER
-    calibrateIMU();
+    return calibrateIMU();
+#else
+    return false;
 #endif
   }
 };
@@ -228,62 +256,34 @@ void setup()
 
   // ==================== ACCELEROMETER INITIALIZATION ====================
 #ifdef ENABLE_ACCELEROMETER
-  // Initialize I2C buses with correct pin assignments for nRF52
-  // Note: nRF52 Wire.begin() uses default pins from variant
-  // For custom pins, use Wire.setPins() if available
-  
-#ifdef IMU_USE_LSM6DS3
-  // LSM6DS3 on I2C1 (Wire1): SDA=P0_07, SCL=P0_27
-  // Try to configure Wire1 with custom pins (nRF52 specific)
-  #if defined(NRF52)
-    Wire1.setPins(IMU_I2C_SDA, IMU_I2C_SCL);  // P0_07, P0_27
-  #endif
-  Wire1.begin();
-  Wire1.setClock(400000);
-  Serial.println("#I2C1 initialized for LSM6DS3 (SDA=P0_07, SCL=P0_27)");
-#endif
-
-#ifdef IMU_USE_MPU6050_DMP
-  // MPU6050 on I2C0 (Wire): SDA=P0_04, SCL=P0_05
-  // Configure Wire with custom pins for MPU6050
-  #if defined(NRF52)
-    Wire.setPins(IMU_I2C_SDA, IMU_I2C_SCL);  // P0_04, P0_05
-  #endif
-  Wire.begin();
-  Wire.setClock(400000);
-  Serial.println("#I2C0 initialized for MPU6050 (SDA=P0_04, SCL=P0_05)");
-#endif
-
-#if !defined(IMU_USE_LSM6DS3) && !defined(IMU_USE_MPU6050_DMP)
-  // Fallback: initialize default Wire
-  Wire.begin();
-  Wire.setClock(400000);
-#endif
-
+  // The I2C pins come from the board variant: Wire1 for the onboard LSM6DS3
+  // (P0.07, P0.27), Wire for the MPU6050 module (D4, D5)
 #ifdef IMU_USE_LSM6DS3
   Serial.println("#Initializing LSM6DS3...");
+  // Before begin(), which starts Wire1 and writes these settings to the chip
+  myIMU.settings.accelRange = IMU_ACCEL_SCALE;
+  myIMU.settings.accelSampleRate = IMU_ACCEL_ODR;
+  myIMU.settings.gyroEnabled = 0;
   if (myIMU.begin() != 0) {
     Serial.println("LSM6DS3 init error!");
     LOG_ERROR(IMU, "LSM6DS3 not found");
   } else {
+    imuReady = true;
     Serial.println("LSM6DS3 OK!");
     LOG_INFO(IMU, "LSM6DS3 ready");
-    // Configure for optimal precision
-    myIMU.settings.accelRange = IMU_ACCEL_SCALE;  // ±2g
-    myIMU.settings.accelSampleRate = IMU_ACCEL_ODR;  // 104 Hz
-    myIMU.settings.accelBandWidth = 0;  // Auto
-    myIMU.settings.gyroRange = 245;  // ±245 deg/s (we don't use gyro but set it)
-    myIMU.settings.gyroSampleRate = IMU_ACCEL_ODR;
   }
 #endif
 
 #ifdef IMU_USE_MPU6050_DMP
+  Wire.begin();
+  Wire.setClock(400000);
   Serial.println("#Initializing MPU6050...");
   mpu.initialize();
   if (!mpu.testConnection()) {
     Serial.println("MPU6050 connection failed!");
     LOG_ERROR(IMU, "MPU6050 not found");
   } else {
+    imuReady = true;
     Serial.println("MPU6050 connection OK!");
     LOG_INFO(IMU, "MPU6050 ready, +/-%dg", 2 << IMU_ACCEL_RANGE);
     
@@ -485,7 +485,7 @@ void loop()
       readAcceleration();
       
       // Accelerometer: bytes 5-10 (3x int16_t LE, normalized to milli-g)
-      // Full scale: ±2000 milli-g for the LSM6DS3, ±8000 milli-g for the MPU6050
+      // Full scale: ±8000 milli-g by default (IMU_ACCEL_SCALE, IMU_ACCEL_RANGE)
       // X-axis (bytes 5-6)
       characteristic_buffer[5] = (currentAccel.x) & 0xFF;
       characteristic_buffer[6] = (currentAccel.x >> 8) & 0xFF;
@@ -665,7 +665,8 @@ static uint8_t readGEAR(uint16_t* rawValue)
 // ============================================================================
 #ifdef ENABLE_ACCELEROMETER
 
-void calibrateIMU()
+// Returns false, and keeps the current offsets, if the IMU stops answering
+bool calibrateIMU()
 {
   Console.println("#IMU calibration starting...");
   
@@ -684,6 +685,8 @@ void calibrateIMU()
     delay(10);
   }
   
+  if (!isIMUConnected()) return false;
+
   // Calculate average offsets in milli-g
   int16_t imu_x = (int16_t)(ax_sum / calib_samples * 1000.0f);
   int16_t imu_y = (int16_t)(ay_sum / calib_samples * 1000.0f);
@@ -713,6 +716,8 @@ void calibrateIMU()
     delay(10);
   }
   
+  if (!isIMUConnected()) return false;
+
   int16_t imu_x = rawToMilliG(ax_sum / calib_samples);
   int16_t imu_y = rawToMilliG(ay_sum / calib_samples);
   int16_t imu_z = rawToMilliG(az_sum / calib_samples);
@@ -728,6 +733,7 @@ void calibrateIMU()
   
   LOG_INFO(IMU, "calibration: x=%d y=%d z=%d mg", imu_x, imu_y, imu_z);
   Console.println("#IMU calibration complete - use $< to save settings");
+  return true;
 }
 
 #endif
@@ -742,7 +748,6 @@ static bool readAcceleration()
 #ifdef IMU_USE_LSM6DS3
   // Read LSM6DS3 accelerometer and normalize to milli-g
   // Seeed LSM6DS3 library provides readFloatAccelX/Y/Z() in g
-  // For ±2g range: sensitivity = 0.061 mg/LSB
   
   float accelX = myIMU.readFloatAccelX();  // in g
   float accelY = myIMU.readFloatAccelY();  // in g

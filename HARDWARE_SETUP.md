@@ -118,8 +118,8 @@ J1-6  VR-  ────→ R11 10k ─┴─→ IN- └────────�
 | 2 | D1 | P0.03 | SPEED | `WHEEL_INT_PIN` |
 | 3 | D2 | P0.28 | LED_CTRL | `CONN_LED_PIN` (active high) |
 | 4 | D3 | P0.29 | MPU_INT | `IMU_INT_PIN` (not used by the firmware yet) |
-| 5 | D4 | P0.04 | SDA | `IMU_I2C_SDA` |
-| 6 | D5 | P0.05 | SCL | `IMU_I2C_SCL` |
+| 5 | D4 | P0.04 | SDA | `Wire` (board variant) |
+| 6 | D5 | P0.05 | SCL | `Wire` (board variant) |
 | 7 | D6 | P1.11 | CRANK | `CRANKSHAFT_INT_PIN` |
 | 8 | D7 | P1.12 | UART RX | `LOG_UART_RX_PIN` |
 | 9 | D8 | P1.13 | UART TX | `LOG_UART_TX_PIN` (debug traces) |

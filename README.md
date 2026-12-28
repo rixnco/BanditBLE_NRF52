@@ -136,8 +136,8 @@ The firmware supports dual accelerometer configurations via the `ENABLE_ACCELERO
 
 | IMU | Interface | I2C Bus | Address | Range | Notes |
 |---|---|---|---|---|---|
-| **LSM6DS3** | Seeed XIAO onboard | Wire1 (I2C1) | 0x6A | ±2g | Software calibration, 104 Hz |
-| **MPU6050** (default) | External module (J3) | Wire (I2C0) | 0x68 | ±8g | Software calibration |
+| **LSM6DS3** (default) | Seeed XIAO onboard | Wire1 (I2C1) | 0x6A | ±8g | Software calibration, 104 Hz |
+| **MPU6050** | External module (J3) | Wire (I2C0) | 0x68 | ±8g | Software calibration |
 
 ### Configuration
 
@@ -148,20 +148,22 @@ In [config.h](config.h):
 
 ### Calibration
 
-Calibration runs **on demand** with the command `$IMU CLB`, and at every startup with `IMU_ZERO_CALIB`:
+Calibration runs **on demand** with the command `$IMU=!`, and at every startup with `IMU_ZERO_CALIB`:
 
 1. Device reads 100 acceleration samples at rest (1 second, 10 ms per sample)
 2. Computes average offset for each axis (works at any orientation, gravity included: the values are 0 at rest)
 3. Stores offsets in settings as `imu_x`, `imu_y`, `imu_z` (milli-g units)
 4. The offsets stay in RAM. `$<` saves them, but the next startup calibration replaces them
 
-`$IMU CLB` answers `!IMU,calibrating...`, then `!OK` when it is done. Reports and BLE notifications pause during this second.
+`$IMU=!` answers `!IMU,calibrating...`, then `!OK` when it is done. Reports and BLE notifications pause during this second.
+
+It answers `!ERROR,IMU not found` if the IMU was not found at startup or no longer answers, and `!ERROR,IMU calibration failed` if it stops answering during the calibration. The offsets do not change. An IMU connected after startup is only seen after a restart.
 
 **Note:** Calibration works at any bike orientation (upright, kickstand, etc.)
 
 **Usage examples:**
 ```
-$IMU CLB              → Calibrate now (the bike must be at rest)
+$IMU=!                → Calibrate now (the bike must be at rest)
 $IMU                  → Read current offsets (response: $IMU=x,y,z)
 $IMU=-50,20,-100      → Manually set offsets
 $<                    → Save to flash
@@ -199,7 +201,7 @@ The terminal echoes what it receives and sends escape sequences. For a program t
 | `$GEAR1=102` | Write GEAR1 ADC threshold |
 | `$IMU` | Read accelerometer calibration triplet (format: `$IMU=x,y,z`) |
 | `$IMU=50,-20,100` | Write calibration offsets (x, y, z in milli-g) |
-| `$IMU CLB` | **Calibrate accelerometer** (100 samples, 1 second) |
+| `$IMU=!` | **Calibrate accelerometer** (100 samples, 1 second) |
 | `$<` | Save settings to persistent storage |
 | `$>` | Load settings from persistent storage |
 
@@ -283,8 +285,9 @@ Controlled by `#define SETTINGS_USE_EXTERNAL_FLASH` in `config.h`:
 | `WHEEL_ABS_TEETH` | `config.h` | 10 | Speed pulses per wheel turn (to calibrate) |
 | `WHEEL_CIRCUMF_MM` | `config.h` | 2150 | Tyre circumference in mm |
 | `ENABLE_ACCELEROMETER` | `config.h` | defined | Enable/disable accelerometer |
-| `IMU_USE_LSM6DS3` | `config.h` | — | Select LSM6DS3 (Seeed onboard) |
-| `IMU_USE_MPU6050_DMP` | `config.h` | defined | Select MPU6050 (external module) |
+| `IMU_USE_LSM6DS3` | `config.h` | defined | Select LSM6DS3 (Seeed onboard) |
+| `IMU_USE_MPU6050_DMP` | `config.h` | — | Select MPU6050 (external module) |
+| `IMU_ACCEL_SCALE` | `config.h` | 8 | LSM6DS3 range in g: 2, 4, 8 or 16 |
 | `IMU_ACCEL_RANGE` | `config.h` | 2 | MPU6050 range: 0=±2g, 1=±4g, 2=±8g, 3=±16g |
 | `IMU_DLPF_BW` | `config.h` | 4 | Digital Low Pass Filter mode (MPU6050 only) |
 | `DEFAULT_GEAR1..6` | `config.h` | 102–234 | ADC thresholds for gear detection |

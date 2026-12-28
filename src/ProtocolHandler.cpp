@@ -80,11 +80,17 @@ void ProtocolHandler::handleParamRequest(const char* buffer) {
       break;
     }
     default: {
-      // Special command, checked first: getParamID() would match its "IMU" prefix.
-      // (spaces are stripped on input: "$IMU CLB" arrives as "$IMUCLB")
-      if (strcmp(ptr, "IMUCLB") == 0) {
+      // Calibration, checked first: "!" is not a value for setParam()
+      if (strcmp(ptr, "IMU=!") == 0) {
+        if (!m_sensors.isIMUPresent()) {
+          sendError("IMU not found");
+          return;
+        }
         m_out.println("!IMU,calibrating...");
-        m_controller.onCalibrateIMU();  // blocks for about 1 second
+        if (!m_controller.onCalibrateIMU()) {  // blocks for about 1 second
+          sendError("IMU calibration failed");
+          return;
+        }
         sendAck();
         return;
       }

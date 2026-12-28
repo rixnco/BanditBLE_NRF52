@@ -106,13 +106,14 @@ public:
     virtual uint8_t  getCurrentGear() = 0;
     virtual uint16_t getCurrentRPM() = 0;
     virtual uint16_t getCurrentGearRaw() = 0;
+    virtual bool     isIMUPresent() = 0;
 };
 
 // Actions déclenchées par le protocole (cf. TelemetryListener)
 class BanditController {
 public:
     virtual void onOverride(bool enabled, int rpm, int gear) = 0;
-    virtual void onCalibrateIMU() = 0;
+    virtual bool onCalibrateIMU() = 0;
 };
 ```
 
@@ -168,8 +169,9 @@ class BanditApp : public SensorProvider, public BanditController {
   uint8_t  getCurrentGear() override    { return currentGear; }
   uint16_t getCurrentRPM() override     { return currentRPM; }
   uint16_t getCurrentGearRaw() override { return currentGearRaw; }
+  bool     isIMUPresent() override      { return isIMUConnected(); }
   void onOverride(bool en, int rpm, int g) override { setOverride(en, rpm, g); }
-  void onCalibrateIMU() override        { calibrateIMU(); }
+  bool onCalibrateIMU() override        { return calibrateIMU(); }
 };
 BanditApp banditApp;
 

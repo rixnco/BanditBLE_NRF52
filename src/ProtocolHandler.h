@@ -14,6 +14,7 @@ public:
   virtual uint8_t  getCurrentGear() = 0;
   virtual uint16_t getCurrentRPM() = 0;
   virtual uint16_t getCurrentGearRaw() = 0;
+  virtual bool     isIMUPresent() = 0;
 };
 
 // Actions triggered by the protocol towards the application.
@@ -22,7 +23,7 @@ class BanditController {
 public:
   virtual ~BanditController() {}
   virtual void onOverride(bool enabled, int rpm, int gear) = 0;
-  virtual void onCalibrateIMU() = 0;
+  virtual bool onCalibrateIMU() = 0;  // false if the IMU stops answering
 };
 
 class ProtocolHandler {

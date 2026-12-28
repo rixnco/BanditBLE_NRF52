@@ -50,22 +50,16 @@
 
 // Select IMU type: LSM6DS3 or MPU6050 (DMP mode)
 // Uncomment one:
-// #define IMU_USE_LSM6DS3
-#define IMU_USE_MPU6050_DMP
+#define IMU_USE_LSM6DS3
+// #define IMU_USE_MPU6050_DMP
 
 #ifdef IMU_USE_LSM6DS3
 #define IMU_I2C_ADDR          0x6A   // LSM6DS3 I2C address
-#define IMU_I2C_BUS           1      // Wire1 (I2C1)
-#define IMU_I2C_SDA           7      // P0_07 (SDA for I2C1)
-#define IMU_I2C_SCL           27     // P0_27 (SCL for I2C1)
-#define IMU_ACCEL_SCALE       2      // ±2g (for optimal precision)
-#define IMU_ACCEL_ODR         3      // 104 Hz (close to 100ms BLE period)
+#define IMU_ACCEL_SCALE       8      // ±8g . Can be 2, 4, 8 or 16
+#define IMU_ACCEL_ODR         104    // Hz
 #endif
 
 #ifdef IMU_USE_MPU6050_DMP
-#define IMU_I2C_BUS           0      // Wire (I2C0)
-#define IMU_I2C_SDA           4      // P0_04 (SDA for I2C0)
-#define IMU_I2C_SCL           5      // P0_05 (SCL for I2C0)
 #define IMU_ACCEL_RANGE       2      // 0=±2g, 1=±4g, 2=±8g, 3=±16g (±8g for motorcycling)
 #define IMU_ACCEL_LSB_PER_G   (16384 >> IMU_ACCEL_RANGE)  // raw units per g: 4096 at ±8g
 #define IMU_DLPF_BW           4      // DLPF: 0=260Hz, 1=184Hz, 2=94Hz, 3=44Hz, 4=21Hz, 5=10Hz, 6=5Hz

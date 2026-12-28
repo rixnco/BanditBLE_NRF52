@@ -22,7 +22,7 @@ static const char HELP[] =
   "  $GEAR1           read a parameter: GEAR1 to GEAR6, IMU\r\n"
   "  $GEAR1=102       write a parameter\r\n"
   "  $IMU=x,y,z       write the accelerometer offsets, in milli-g\r\n"
-  "  $IMU CLB         calibrate the accelerometer, at rest (1 second)\r\n"
+  "  $IMU=!           calibrate the accelerometer, at rest (1 second)\r\n"
   "  $<               save the parameters to flash\r\n"
   "  $>               load the saved parameters\r\n"
   "  ?                report: >gear,rpm (rpm / 10)\r\n"
@@ -134,7 +134,7 @@ void UsbConsole::process(const char* cmd) {
   if (strcmp(cmd, "help") == 0) {
     m_port.print(HELP);
   } else {
-    // The protocol expects no spaces ("$IMU CLB" is "$IMUCLB")
+    // The protocol expects no spaces ("$GEAR1 = 102" is "$GEAR1=102")
     char line[CONSOLE_CMD_MAX_LEN + 1];
     uint8_t len = 0;
     for (; *cmd; ++cmd) {
