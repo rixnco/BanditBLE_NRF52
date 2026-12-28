@@ -11,7 +11,7 @@ Open `BanditBLE.kicad_pro` in KiCad 10 or newer (the files are in KiCad 10 forma
 | `BanditBLE.kicad_sym`, `BanditBLE.pretty/` | Project symbols (XIAO nRF52840, MAX9924), XIAO hybrid footprint, MPU6050 area footprint (21 × 16 mm), 2.0 mm mounting hole |
 | `BanditBLE.3dshapes/` | 3D models: XIAO nRF52840 Sense (from `doc/`, re-oriented to match the footprint), JST ZH headers J4 and J3 (KiCad ships none: official JST models from `doc/jst/`, re-oriented to match the footprints) |
 | `BanditBLE_schematic.pdf`, `BanditBLE_pcb_preview.png` | Quick-look exports of the **first, unrouted version** (outdated: re-export from KiCad) |
-| `fab/` | revA fabrication files sent to Seeed Fusion (git tag `revA`): zip, Gerbers, order options |
+| `fab/` | revA fabrication files sent to Seeed Fusion (git tag `hw-revA`): zip, Gerbers, order options |
 | `generator/` | Python scripts that produced the files (`design.py` holds every part and net) |
 
 ## Board layout (x from the left edge, y from the top edge)

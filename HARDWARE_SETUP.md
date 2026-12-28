@@ -1,7 +1,7 @@
 # BanditBLE GSF650 - Hardware Setup Guide
 
 ## Overview
-Assembly, wiring and testing of the **BanditBLE revA board** (30 x 70 mm, git tag `revA`):
+Assembly, wiring and testing of the **BanditBLE revA board** (30 x 70 mm, git tag `hw-revA`):
 - **Crankshaft RPM** via the VR (CKP) sensor and a MAX9924 (engine)
 - **Gear position** via the 0-5V gear signal and a resistor divider
 - **Speed** (optional) via the bike's speed signal, through a high-impedance input
