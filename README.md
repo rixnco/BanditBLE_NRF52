@@ -148,19 +148,20 @@ In [config.h](config.h):
 
 ### Calibration
 
-With `IMU_ZERO_CALIB`, calibration runs at startup:
+Calibration runs **on demand** with the command `$IMU CLB`, and at every startup with `IMU_ZERO_CALIB`:
 
 1. Device reads 100 acceleration samples at rest (1 second, 10 ms per sample)
 2. Computes average offset for each axis (works at any orientation, gravity included: the values are 0 at rest)
 3. Stores offsets in settings as `imu_x`, `imu_y`, `imu_z` (milli-g units)
 4. The offsets stay in RAM. `$<` saves them, but the next startup calibration replaces them
 
-**Known issue:** the on-demand command `$IMU CLB` is currently rejected (`!ERROR,Invalid parameter syntax`), because the parser reads it as the `$IMU` parameter.
+`$IMU CLB` answers `!IMU,calibrating...`, then `!OK` when it is done. Reports and BLE notifications pause during this second.
 
 **Note:** Calibration works at any bike orientation (upright, kickstand, etc.)
 
 **Usage examples:**
 ```
+$IMU CLB              → Calibrate now (the bike must be at rest)
 $IMU                  → Read current offsets (response: $IMU=x,y,z)
 $IMU=-50,20,-100      → Manually set offsets
 $<                    → Save to flash
@@ -183,7 +184,7 @@ Text-based, line-terminated (`\n`). The first character of each line is the opco
 | `$GEAR1=102` | Write GEAR1 ADC threshold |
 | `$IMU` | Read accelerometer calibration triplet (format: `$IMU=x,y,z`) |
 | `$IMU=50,-20,100` | Write calibration offsets (x, y, z in milli-g) |
-| `$IMU CLB` | Calibrate accelerometer (**currently rejected**, see Calibration) |
+| `$IMU CLB` | **Calibrate accelerometer** (100 samples, 1 second) |
 | `$<` | Save settings to persistent storage |
 | `$>` | Load settings from persistent storage |
 
@@ -195,11 +196,13 @@ Syntax: `?[*][value]`
 
 | Command | Description |
 |---|---|
-| `?` | Select gear mode (only answers `!OK`: the single report is not implemented) |
-| `?*` | Select raw ADC mode (same remark) |
+| `?` | Single report: `>gear,rpm` (gear mode) |
+| `?*` | Single report: `>*adc,rpm` (raw ADC mode) |
 | `?500` | Periodic report every 500 ms (gear mode) |
 | `?*500` | Periodic report `>*adc,rpm` every 500 ms (raw ADC mode) |
 | `?[*]0` | Stop periodic report |
+
+A single report is followed by `!OK` and does not change a running periodic report.
 
 ### `!` — Override
 
