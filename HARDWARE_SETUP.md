@@ -121,8 +121,8 @@ J1-6  VR-  ────→ R11 10k ─┴─→ IN- └────────�
 | 5 | D4 | P0.04 | SDA | `IMU_I2C_SDA` |
 | 6 | D5 | P0.05 | SCL | `IMU_I2C_SCL` |
 | 7 | D6 | P1.11 | CRANK | `CRANKSHAFT_INT_PIN` |
-| 8 | D7 | P1.12 | UART RX | - (not used by the firmware yet) |
-| 9 | D8 | P1.13 | UART TX | - (not used by the firmware yet) |
+| 8 | D7 | P1.12 | UART RX | `LOG_UART_RX_PIN` |
+| 9 | D8 | P1.13 | UART TX | `LOG_UART_TX_PIN` (debug traces) |
 | 10 | D9 | P1.14 | free | - |
 | 11 | D10 | P1.15 | Button SW1 | `BUTTON_PIN` (not used by the firmware yet, pressed = LOW) |
 | 12 | 3V3 | - | 3.3V output | - |

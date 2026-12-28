@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include "ProtocolHandler.h"
+#include "DebugLog.h"
 
 ProtocolHandler::ProtocolHandler(Print& out,
                                  SettingsManager& settings,
@@ -28,6 +29,8 @@ static int getParamID(const char* str, char** endptr) {
 
 void ProtocolHandler::processCommand(const char* buffer) {
   if (buffer[0] == 0) return;
+
+  LOG_DEBUG(PROTO, "command: %s", buffer);
 
   switch (buffer[0]) {
     case '$':
@@ -207,6 +210,7 @@ bool ProtocolHandler::setParam(int p, const char* ptr) {
 }
 
 void ProtocolHandler::sendError(const char* msg) {
+  LOG_ERROR(PROTO, "%s", msg != NULL ? msg : "error");
   m_out.print("!ERROR");
   if (msg != NULL) {
     m_out.print(",");

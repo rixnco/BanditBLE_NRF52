@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include "SettingsStore.h"
 #include "config.h"
+#include "DebugLog.h"
 
 #ifdef SETTINGS_USE_EXTERNAL_FLASH
 
@@ -17,6 +18,7 @@ public:
     bool init() override {
         if (!_flash.begin(&_device, 1)) {
             Serial.println("#Flash...KO");
+            LOG_ERROR(SETTINGS, "flash not found");
             return false;
         }
         Serial.print("#Flash JEDEC ID: 0x");

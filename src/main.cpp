@@ -7,6 +7,7 @@
 #include <MPU6050.h>
 
 #include "config.h"
+#include "DebugLog.h"
 #include "settings.h"
 #include "SettingsStore.h"
 #include "SettingsManager.h"
@@ -180,6 +181,9 @@ void setup()
   pinMode(CONN_LED_PIN, OUTPUT);
   digitalWrite(CONN_LED_PIN, CONN_LED_OFF);
 
+  logBegin();
+  LOG_INFO(MAIN, "Bandit BLE starting");
+
   Serial.begin(115200);
   uint32_t idx=50;
   bool state = true;
@@ -254,8 +258,10 @@ void setup()
   Serial.println("#Initializing LSM6DS3...");
   if (myIMU.begin() != 0) {
     Serial.println("LSM6DS3 init error!");
+    LOG_ERROR(IMU, "LSM6DS3 not found");
   } else {
     Serial.println("LSM6DS3 OK!");
+    LOG_INFO(IMU, "LSM6DS3 ready");
     // Configure for optimal precision
     myIMU.settings.accelRange = IMU_ACCEL_SCALE;  // ±2g
     myIMU.settings.accelSampleRate = IMU_ACCEL_ODR;  // 104 Hz
@@ -270,8 +276,10 @@ void setup()
   mpu.initialize();
   if (!mpu.testConnection()) {
     Serial.println("MPU6050 connection failed!");
+    LOG_ERROR(IMU, "MPU6050 not found");
   } else {
     Serial.println("MPU6050 connection OK!");
+    LOG_INFO(IMU, "MPU6050 ready, +/-%dg", 2 << IMU_ACCEL_RANGE);
     
     // Configure accelerometer full-scale range
     // 0=±2g, 1=±4g, 2=±8g, 3=±16g (IMU_ACCEL_RANGE default=2 for ±8g)
@@ -349,6 +357,7 @@ void setup()
 
   if (!Bluefruit.begin()) {
     Serial.println("#Configuring BLE...KO");
+    LOG_ERROR(BLE, "SoftDevice did not start");
   }
   Bluefruit.setTxPower(4);        // Check bluefruit.h for supported values
   Bluefruit.setName("BANDIT");    // useful testing with multiple central connections
@@ -393,6 +402,7 @@ void setup()
   // Start Advertising
   startAdv();
   Serial.println("#Bandit BLE...started");
+  LOG_INFO(MAIN, "started");
 }
 
 // The loop function is called in an endless loop
@@ -440,6 +450,8 @@ void loop()
 
     if (lastGEARChanged && millis() - lastGEARChanged >= DEBOUNCE_TIME)
     {
+      if (g != currentGear)
+        LOG_DEBUG(GEAR, "gear %u -> %u (adc=%u)", currentGear, g, gearRaw);
       currentGear = g;
       lastGEARChanged = 0;
     }
@@ -487,7 +499,8 @@ void loop()
       characteristic_buffer[10] = 0xFF;
     #endif
 
-      rpmCharacteristic.notify((const unsigned char *)characteristic_buffer, CHARACTERISTIC_BUFFER_LENGTH);
+      bool sent = rpmCharacteristic.notify((const unsigned char *)characteristic_buffer, CHARACTERISTIC_BUFFER_LENGTH);
+      LOG_TRACE(BLE, "notify %s", sent ? "sent" : "not sent");
       
       // // Mark successful update for IMU watchdog
       // if(RPM > 0 || speed > 0) {
@@ -557,6 +570,9 @@ static uint16_t getRPM()
 
   uint32_t RPM = (s - 1) * 6000000 / (m1 - m0); // RPM x 10
 
+  // After interrupts(): no trace is possible while they are masked
+  LOG_TRACE(RPM, "turns=%u dt=%luus value=%lu", s - 1, (unsigned long)(m1 - m0), (unsigned long)RPM);
+
   return (uint16_t)RPM;
 }
 
@@ -591,6 +607,10 @@ static uint16_t getSpeed()
   uint64_t den = (uint64_t)dt * WHEEL_ABS_TEETH;
   uint32_t speed = (uint32_t)(((uint64_t)(s - 1) * WHEEL_CIRCUMF_MM * 3600 + den / 2) / den);
 
+  LOG_TRACE(SPEED, "pulses=%u dt=%luus speed=%lukm/h", s - 1, (unsigned long)dt, (unsigned long)speed);
+  if (speed > 300)
+    LOG_DEBUG(SPEED, "%lukm/h rejected", (unsigned long)speed);
+
   return (uint16_t)(speed > 300 ? 0 : speed);  // Sanity check: max ~300 km/h on motorcycle
 }
 #endif
@@ -607,6 +627,7 @@ static uint8_t readGEAR(uint16_t* rawValue)
 
   analogReadResolution(8);
   uint16_t g = analogRead(GEAR_PIN);
+  const uint16_t adc = g;
   if (rawValue != nullptr) {
     *rawValue = g;
   }
@@ -626,6 +647,8 @@ static uint8_t readGEAR(uint16_t* rawValue)
     g = 6;
   else
     g = 0;
+
+  LOG_TRACE(GEAR, "adc=%u gear=%u", adc, g);
 
   return (uint8_t)(g);
 }
@@ -697,6 +720,7 @@ void calibrateIMU()
   Serial.println(imu_z);
 #endif
   
+  LOG_INFO(IMU, "calibration: x=%d y=%d z=%d mg", imu_x, imu_y, imu_z);
   Serial.println("#IMU calibration complete - use $< to save settings");
 }
 
@@ -751,6 +775,7 @@ static bool readAcceleration()
   currentAccel.x = accel_x_mg - off_x;
   currentAccel.y = accel_y_mg - off_y;
   currentAccel.z = accel_z_mg - off_z;
+  LOG_TRACE(IMU, "x=%d y=%d z=%d mg", currentAccel.x, currentAccel.y, currentAccel.z);
   
   return true;
 #endif
@@ -774,6 +799,7 @@ static void connect_callback(uint16_t conn_handle)
 
   Serial.print("Connected to ");
   Serial.println(central_name);
+  LOG_INFO(BLE, "connected to %s", central_name);
 
 }
 
@@ -791,6 +817,7 @@ static void disconnect_callback(uint16_t conn_handle, uint8_t reason)
 
   Serial.println();
   Serial.print("Disconnected, reason = 0x"); Serial.println(reason, HEX);
+  LOG_INFO(BLE, "disconnected, reason=0x%02X", reason);
 }
 
 static void cccd_callback(uint16_t conn_hdl, BLECharacteristic* chr, uint16_t cccd_value)
@@ -800,6 +827,7 @@ static void cccd_callback(uint16_t conn_hdl, BLECharacteristic* chr, uint16_t cc
     //Serial.printBuffer(request->data, request->len);
     Serial.print(cccd_value);
     Serial.println("");
+    LOG_DEBUG(BLE, "CCCD=%u", cccd_value);
 
     // Check the characteristic this CCCD update is associated with in case
     // this handler is used for multiple CCCD records.

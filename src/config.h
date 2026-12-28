@@ -98,5 +98,52 @@
 #endif
 
 
+// Debug traces feature (Serial1, connector J4).
+// Uncomment to enable.
+// #define ENABLE_DEBUG_LOG
+
+#define LOG_UART_RX_PIN       7   // D7 (P1.12): J4 pin 2
+#define LOG_UART_TX_PIN       8   // D8 (P1.13): J4 pin 3
+#define LOG_UART_BAUDRATE     115200
+
+// Trace levels: each level includes the ones above it
+#define LOG_LVL_NONE          0
+#define LOG_LVL_ERROR         1
+#define LOG_LVL_INFO          2
+#define LOG_LVL_DEBUG         3
+#define LOG_LVL_TRACE         4   // periodic values, every REFRESH_RATE ms
+
+// Level of the modules that keep LOG_LEVEL_DEFAULT below
+#ifndef LOG_LEVEL_DEFAULT
+#define LOG_LEVEL_DEFAULT     LOG_LVL_INFO
+#endif
+
+// Level per module. Can also be set in platformio.ini: -DLOG_LEVEL_GEAR=LOG_LVL_TRACE
+#ifndef LOG_LEVEL_MAIN
+#define LOG_LEVEL_MAIN        LOG_LEVEL_DEFAULT   // startup
+#endif
+#ifndef LOG_LEVEL_RPM
+#define LOG_LEVEL_RPM         LOG_LEVEL_DEFAULT   // crankshaft sensor
+#endif
+#ifndef LOG_LEVEL_SPEED
+#define LOG_LEVEL_SPEED       LOG_LEVEL_DEFAULT   // speed sensor
+#endif
+#ifndef LOG_LEVEL_GEAR
+#define LOG_LEVEL_GEAR        LOG_LEVEL_DEFAULT   // gear position
+#endif
+#ifndef LOG_LEVEL_IMU
+#define LOG_LEVEL_IMU         LOG_LEVEL_DEFAULT   // accelerometer
+#endif
+#ifndef LOG_LEVEL_BLE
+#define LOG_LEVEL_BLE         LOG_LEVEL_DEFAULT   // connection, notifications
+#endif
+#ifndef LOG_LEVEL_PROTO
+#define LOG_LEVEL_PROTO       LOG_LEVEL_DEFAULT   // serial / BLE UART commands
+#endif
+#ifndef LOG_LEVEL_SETTINGS
+#define LOG_LEVEL_SETTINGS    LOG_LEVEL_DEFAULT   // settings and external flash
+#endif
+
+
 
 #endif

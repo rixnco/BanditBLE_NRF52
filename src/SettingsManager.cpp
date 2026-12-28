@@ -1,4 +1,5 @@
 #include "SettingsManager.h"
+#include "DebugLog.h"
 
 SettingsManager::SettingsManager(SettingsStore& store)
   : m_settings(settingsDefaults()), m_store(store) {
@@ -12,15 +13,22 @@ bool SettingsManager::load() {
   settings_t tmp;
   if (!m_store.read(&tmp, sizeof(settings_t)) ||
       tmp.magic != MAGIC || tmp.version != VERSION) {
+    LOG_ERROR(SETTINGS, "no valid settings, using defaults");
     reset();
     return false;
   }
   m_settings = tmp;
+  LOG_INFO(SETTINGS, "loaded");
   return true;
 }
 
 bool SettingsManager::save() {
-  return m_store.write(&m_settings, sizeof(settings_t));
+  bool ok = m_store.write(&m_settings, sizeof(settings_t));
+  if (ok)
+    LOG_INFO(SETTINGS, "saved");
+  else
+    LOG_ERROR(SETTINGS, "save failed");
+  return ok;
 }
 
 void SettingsManager::reset() {
