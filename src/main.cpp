@@ -579,7 +579,7 @@ static uint16_t getRPM()
 #ifdef ENABLE_SPEED_SENSOR
 // checks accumulated wheel ABS pulses and calculates vehicle speed
 // returns vehicle speed in km/h
-// Formula: (pulses_per_second * 60 / WHEEL_ABS_TEETH) * (WHEEL_CIRCUMF_MM / 1000) * 3.6
+// Formula: distance (mm) / time (us) * 3600 = km/h
 static uint16_t getSpeed()
 {
   noInterrupts();
@@ -598,10 +598,14 @@ static uint16_t getSpeed()
   if (s < 2)
     return 0;
 
-  // Calculate frequency: Hz = (s-1) / (m1-m0) * 1,000,000
-  // Speed = (Hz / WHEEL_ABS_TEETH * 60) * (WHEEL_CIRCUMF_MM / 1000) * 3.6
-  // Simplified: Speed (km/h) = (s-1) * 60 * 3.6 * WHEEL_CIRCUMF_MM / (WHEEL_ABS_TEETH * (m1-m0) * 1000)
-  uint32_t speed = (s - 1) * 60 * 3600 * WHEEL_CIRCUMF_MM / (WHEEL_ABS_TEETH * (m1 - m0) * 1000);
+  uint32_t dt = m1 - m0;
+  if (dt == 0)
+    return 0;
+
+  // Distance = (s-1) / WHEEL_ABS_TEETH wheel turns of WHEEL_CIRCUMF_MM each.
+  // 1 mm/us = 1000 m/s = 3600 km/h. 64-bit math: dt * WHEEL_ABS_TEETH may exceed 32 bits.
+  uint64_t den = (uint64_t)dt * WHEEL_ABS_TEETH;
+  uint32_t speed = (uint32_t)(((uint64_t)(s - 1) * WHEEL_CIRCUMF_MM * 3600 + den / 2) / den);
 
   return (uint16_t)(speed > 300 ? 0 : speed);  // Sanity check: max ~300 km/h on motorcycle
 }
