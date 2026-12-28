@@ -11,8 +11,20 @@ class DualOutputStream : public Print {
 public:
   size_t write(uint8_t byte) override {
     Serial.write(byte);
-    return nrfuart.write(byte);
+
+    // Each write to the BLE UART is a notification: send whole lines
+    m_line[m_length++] = byte;
+    if (byte == '\n' || m_length == sizeof(m_line)) {
+      nrfuart.write(m_line, m_length);
+      m_length = 0;
+    }
+    // Always 1, even without a BLE client: print() stops at the first 0
+    return 1;
   }
+
+private:
+  uint8_t m_line[64];
+  uint8_t m_length = 0;
 };
 
 static DualOutputStream dualOut;
