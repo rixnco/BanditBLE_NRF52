@@ -447,6 +447,7 @@ void loop()
 
     uint16_t gearRaw = 0;
     uint8_t g = readGEAR(&gearRaw);
+    currentGearRaw = gearRaw;   // raw value: always up to date, only the gear is debounced
     if (g != lastGear)
     {
       lastGEARChanged = now;
@@ -456,7 +457,6 @@ void loop()
     if (lastGEARChanged && millis() - lastGEARChanged >= DEBOUNCE_TIME)
     {
       currentGear = g;
-      currentGearRaw = gearRaw;
       lastGEARChanged = 0;
     }
 
