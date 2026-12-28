@@ -8,7 +8,7 @@
 #define LED_ON      LED_STATE_ON
 #define LED_OFF     !LED_STATE_ON
 
-// External "connection state" LED (connector J6), driven by a 2N7002: active high
+// External "connection state" LED (connector J2), driven by a 2N7002: active high
 #define CONN_LED_PIN  2             // D2 (P0.28)
 #define CONN_LED_ON   HIGH
 #define CONN_LED_OFF  LOW
