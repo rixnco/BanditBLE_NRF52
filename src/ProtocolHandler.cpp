@@ -75,19 +75,19 @@ void ProtocolHandler::handleParamRequest(const char* buffer) {
       break;
     }
     default: {
+      // Special command, checked first: getParamID() would match its "IMU" prefix.
+      // (spaces are stripped on input: "$IMU CLB" arrives as "$IMUCLB")
+      if (strcmp(ptr, "IMUCLB") == 0) {
+        m_out.println("!IMU,calibrating...");
+        m_controller.onCalibrateIMU();  // blocks for about 1 second
+        sendAck();
+        return;
+      }
+
       char* endptr;
       int p = getParamID(ptr, &endptr);
       
       if (p == -1) {
-        // Check for special commands like IMUCLB
-        if (strncmp(ptr, "IMUCLB", 6) == 0) {
-          ptr += 6;
-          if (*ptr == 0) {
-            m_out.println("!IMU,calibrating...");
-            m_controller.onCalibrateIMU();
-            return;
-          }
-        }
         sendError("Unknown parameter");
         return;
       }
