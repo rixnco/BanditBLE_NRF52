@@ -2,25 +2,26 @@
 #define __CONFIG_H__
 
 // ==================== User/Board configuration ====================
+// The pin numbers are in variants/BanditBLE/variant.h
 
 
 // Onboard XIAO LEDs (LED_RED, LED_GREEN)
 #define LED_ON      LED_STATE_ON
-#define LED_OFF     !LED_STATE_ON
+#define LED_OFF     (!LED_STATE_ON)
 
 // External "connection state" LED (connector J2), driven by a 2N7002: active high
-#define CONN_LED_PIN  2             // D2 (P0.28)
+#define CONN_LED_PIN  PIN_LED_CTRL  // D2 (P0.28)
 #define CONN_LED_ON   HIGH
 #define CONN_LED_OFF  LOW
 
 // Push button SW1, wired to GND: use INPUT_PULLUP, pressed = LOW (not used by the firmware yet)
-#define BUTTON_PIN    10            // D10 (P1.15)
+#define BUTTON_PIN    PIN_BUTTON1   // D10 (P1.15)
 
 
 
 
 // Crankshaft sensor feature.
-#define CRANKSHAFT_INT_PIN    6   // D6 (P1.11): MAX9924 COUT, open-drain, 10k pull-up to 3V3
+#define CRANKSHAFT_INT_PIN    PIN_CRANK   // D6 (P1.11): MAX9924 COUT, open-drain, 10k pull-up to 3V3
 #define CRANKSHAFT_TEETH      22   // number of VRS pulses per crankshaft revolution
 
 
@@ -30,7 +31,7 @@
 #define ENABLE_SPEED_SENSOR
 
 #ifdef ENABLE_SPEED_SENSOR
-#define WHEEL_INT_PIN          1   // D1 (P0.03) : VSS capteur boîte de vitesses, via 100k + BAT54S
+#define WHEEL_INT_PIN         PIN_SPEED   // D1 (P0.03) : VSS capteur boîte de vitesses, via 100k + BAT54S
 
 // VSS boîte de vitesses GSF650 : ~4 impulsions / tour arbre secondaire.
 // Rapport final GSF650 : 43/17 = 2.529 → ~10.1 impulsions / tour roue.
@@ -46,7 +47,7 @@
 #define ENABLE_ACCELEROMETER
 
 #ifdef ENABLE_ACCELEROMETER
-#define IMU_INT_PIN            3   // D3 (P0.29): MPU6050 INT (wired on the board, not used by the firmware yet)
+#define IMU_INT_PIN           PIN_MPU_INT   // D3 (P0.29): MPU6050 INT (wired on the board, not used by the firmware yet)
 
 // Select IMU type: LSM6DS3 or MPU6050 (DMP mode)
 // Uncomment one:
@@ -68,7 +69,7 @@
 #endif
 
 // Gear feature
-#define GEAR_PIN              PIN_A0   // D0 (P0.02)
+#define GEAR_PIN              PIN_GEAR   // D0 (P0.02)
 
 // Default ADC thresholds (8-bit) used to map gearbox sensor value to gears.
 // Measured values: G1=90 / G2=114 / G3=149 / G4=179 / G5=212 / G6=227 / N=242
@@ -101,8 +102,6 @@
 // Uncomment to enable.
 // #define ENABLE_DEBUG_LOG
 
-#define LOG_UART_RX_PIN       7   // D7 (P1.12): J4 pin 2
-#define LOG_UART_TX_PIN       8   // D8 (P1.13): J4 pin 3
 #define LOG_UART_BAUDRATE     115200
 
 // Trace levels: each level includes the ones above it

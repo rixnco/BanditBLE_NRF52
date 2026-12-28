@@ -5,7 +5,7 @@ Target hardware: the **BanditBLE revA board** with a **Seeed XIAO nRF52840 Sense
 - Board (KiCad project, connectors): [kicad/README.md](kicad/README.md)
 - Assembly, wiring, calibration and tests: [HARDWARE_SETUP.md](HARDWARE_SETUP.md)
 
-`platformio.ini` also has environments for the Makerdiary nRF52840 MDK dongle and the Nordic PCA10059 dongle, but the pins in `src/config.h` are those of the XIAO.
+The pins of the board are in the PlatformIO variant `variants/BanditBLE`, used by the board `boards/banditble_nrf52840.json`.
 
 
 Measures engine RPM via a variable reluctance sensor (VRS) on the crankshaft, reads the current gear from an analog position sensor, measures the vehicle speed and the acceleration (both optional), and streams these values over BLE every 100 ms.
@@ -28,8 +28,8 @@ Measures engine RPM via a variable reluctance sensor (VRS) on the crankshaft, re
 ### Build
 
 ```
-pio run -e xiao-ble-sense
-pio run -e xiao-ble-sense -t upload --upload-port COMx
+pio run -e banditble
+pio run -e banditble -t upload --upload-port COMx
 ```
 
 ---
@@ -307,6 +307,6 @@ Features are selected with `#define` lines in `src/config.h`, not with `build_fl
 // #define ENABLE_ACCELEROMETER
 
 // Select the accelerometer: uncomment one
-// #define IMU_USE_LSM6DS3
-#define IMU_USE_MPU6050_DMP
+#define IMU_USE_LSM6DS3
+// #define IMU_USE_MPU6050_DMP
 ```

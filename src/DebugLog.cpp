@@ -15,10 +15,7 @@ void logBegin()
 {
   if (logMutex != NULL) return;
 
-  // The variant puts Serial1 TX on D6, which is the CRANK input of this board:
-  // the pins must be set before begin().
-  Serial1.setPins(LOG_UART_RX_PIN, LOG_UART_TX_PIN);
-  pinMode(LOG_UART_RX_PIN, INPUT_PULLUP);  // no noise on RX when J4 is not connected
+  pinMode(PIN_SERIAL1_RX, INPUT_PULLUP);  // no noise on RX when J4 is not connected
   Serial1.begin(LOG_UART_BAUDRATE);
 
   logMutex = xSemaphoreCreateMutex();

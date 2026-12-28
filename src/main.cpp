@@ -372,7 +372,7 @@ void setup()
 
   // Configure and Start Device Information Service
   bledis.setManufacturer("Rix");
-  bledis.setModel("BANDIT RPM");
+  bledis.setModel("BANDIT BLE");
   bledis.begin();
 
   // Configure and Start BANDIT Service

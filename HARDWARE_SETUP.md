@@ -121,8 +121,8 @@ J1-6  VR-  ────→ R11 10k ─┴─→ IN- └────────�
 | 5 | D4 | P0.04 | SDA | `Wire` (board variant) |
 | 6 | D5 | P0.05 | SCL | `Wire` (board variant) |
 | 7 | D6 | P1.11 | CRANK | `CRANKSHAFT_INT_PIN` |
-| 8 | D7 | P1.12 | UART RX | `LOG_UART_RX_PIN` |
-| 9 | D8 | P1.13 | UART TX | `LOG_UART_TX_PIN` (debug traces) |
+| 8 | D7 | P1.12 | UART RX | `Serial1` (board variant) |
+| 9 | D8 | P1.13 | UART TX | `Serial1` (board variant, debug traces) |
 | 10 | D9 | P1.14 | free | - |
 | 11 | D10 | P1.15 | Button SW1 | `BUTTON_PIN` (not used by the firmware yet, pressed = LOW) |
 | 12 | 3V3 | - | 3.3V output | - |
@@ -212,8 +212,8 @@ The XIAO SWD signals (GND, RST, CLK, DIO) are on four plated holes under the mod
 ## Firmware
 
 ```
-pio run -e xiao-ble-sense
-pio run -e xiao-ble-sense -t upload --upload-port COMx
+pio run -e banditble
+pio run -e banditble -t upload --upload-port COMx
 pio device monitor -b 115200
 ```
 
