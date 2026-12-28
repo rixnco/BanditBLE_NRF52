@@ -19,8 +19,28 @@
 #define CONSOLE_CMD_MAX_LEN    63
 #define CONSOLE_HISTORY_DEPTH  6
 #define CONSOLE_BUFFER_SIZE    1024
+#define CONSOLE_STALL_MS       100   // a terminal that reads nothing for that long is stalled
 
 class ProtocolHandler;
+
+// Serial, but write() never blocks for good. Serial.write() waits as long as a
+// terminal is open without reading: loop() and the BLE notifications would stop.
+// The text for a stalled terminal is dropped until it reads again.
+class UsbPort : public Stream {
+public:
+  UsbPort() : m_stalled(false) {}
+
+  using Print::write;
+  size_t write(uint8_t c) override { return write(&c, 1); }
+  size_t write(const uint8_t* data, size_t size) override;
+  int  available() override { return Serial.available(); }
+  int  read() override      { return Serial.read(); }
+  int  peek() override      { return Serial.peek(); }
+  void flush() override     { Serial.flush(); }
+
+private:
+  bool m_stalled;
+};
 
 class UsbConsole : public Print, private CliCmdHandler {
 public:
@@ -39,6 +59,7 @@ public:
   size_t write(const uint8_t* data, size_t size) override;
 
 private:
+  UsbPort          m_port;
   Cli              m_cli;
   ProtocolHandler* m_protocol;
   TaskHandle_t     m_task;

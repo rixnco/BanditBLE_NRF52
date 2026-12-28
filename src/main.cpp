@@ -21,6 +21,9 @@
 #define BLE_NOTIFY_PERIOD_MS  REFRESH_RATE // BLE notification interval (ms)
 #define DEBOUNCE_TIME         (3 * REFRESH_RATE)
 
+#define USB_HOST_WAIT_MS      1500 // startup: time left to a PC to detect the board
+#define USB_TERMINAL_WAIT_MS  5000 // startup: time left to open a terminal, with a PC
+
 
 #define RPM_TIMESTAMP_BUFFER_SIZE 4 // Must be a power of 2
 
@@ -189,7 +192,9 @@ void setup()
   uint32_t idx=50;
   bool state = true;
   uint32_t now = millis();
-  while(!Serial && millis()-now<5000) {
+  // Wait for a terminal, so that it gets the messages below. Without a PC (on the
+  // motorcycle, or on a charger), start as soon as it is clear that nobody answers.
+  while(!Serial && millis()-now < (TinyUSBDevice.mounted() ? USB_TERMINAL_WAIT_MS : USB_HOST_WAIT_MS)) {
     yield();
     delay(10);
     if(--idx == 0) { 

@@ -33,6 +33,26 @@ static const char HELP[] =
 
 UsbConsole Console;
 
+size_t UsbPort::write(const uint8_t* data, size_t size) {
+  size_t done = 0;
+  uint32_t last = millis();
+
+  while (done < size && Serial.dtr()) {
+    const int room = Serial.availableForWrite();
+    if (room > 0) {
+      done += Serial.write(&data[done], min(size - done, (size_t)room));
+      last = millis();
+      m_stalled = false;
+    } else if (m_stalled || millis() - last > CONSOLE_STALL_MS) {
+      m_stalled = true;
+      break;
+    } else {
+      yield();   // sends the USB buffer
+    }
+  }
+  return done;
+}
+
 UsbConsole::UsbConsole()
   : m_cli(CONSOLE_HISTORY_DEPTH, CONSOLE_CMD_MAX_LEN, *this, PROMPT, BANNER),
     m_protocol(nullptr), m_task(NULL), m_inCommand(false),
@@ -43,7 +63,7 @@ void UsbConsole::begin(ProtocolHandler& protocol) {
   if (m_task != NULL) return;
   m_protocol = &protocol;
   // A terminal that is already open shows the startup messages: keep them
-  m_cli.begin(&Serial, !Serial.dtr());
+  m_cli.begin(&m_port, !Serial.dtr());
   m_task = xTaskGetCurrentTaskHandle();
 }
 
@@ -62,7 +82,7 @@ void UsbConsole::update() {
 size_t UsbConsole::write(const uint8_t* data, size_t size) {
   // Before begin(), or answer to a command
   if (m_task == NULL || (m_inCommand && xTaskGetCurrentTaskHandle() == m_task)) {
-    return Serial.write(data, size);
+    return m_port.write(data, size);
   }
 
   taskENTER_CRITICAL();
@@ -96,8 +116,8 @@ void UsbConsole::showPending() {
   if (len == 0) len = m_count;     // full, without any end of line
 
   m_cli.hideLine();
-  Serial.write(m_buffer, len);
-  if (overflow) Serial.print("\r\n#Console: text lost\r\n");
+  m_port.write(m_buffer, len);
+  if (overflow) m_port.print("\r\n#Console: text lost\r\n");
 
   taskENTER_CRITICAL();
   m_count -= len;
@@ -112,7 +132,7 @@ void UsbConsole::showPending() {
 void UsbConsole::process(const char* cmd) {
   m_inCommand = true;
   if (strcmp(cmd, "help") == 0) {
-    Serial.print(HELP);
+    m_port.print(HELP);
   } else {
     // The protocol expects no spaces ("$IMU CLB" is "$IMUCLB")
     char line[CONSOLE_CMD_MAX_LEN + 1];
